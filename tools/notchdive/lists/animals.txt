@@ -1,0 +1,70 @@
+Dog | | Dog
+Cat | | Cat
+Horse | | Horse
+Cow | cattle; ox | Cattle
+Pig | hog; swine | Pig
+Sheep | | Sheep
+Goat | | Goat
+Chicken | hen; rooster | Chicken
+Duck | | Duck
+Rabbit | bunny | Rabbit
+Elephant | | Elephant
+Lion | | Lion
+Tiger | | Tiger
+Bear | | Bear
+Wolf | | Wolf
+Fox | | Fox
+Deer | | Deer
+Giraffe | | Giraffe
+Zebra | | Zebra
+Monkey | | Monkey
+Gorilla | | Gorilla
+Chimpanzee | chimp | Chimpanzee
+Dolphin | | Dolphin
+Whale | | Whale
+Shark | | Shark
+Eagle | | Eagle
+Owl | | Owl
+Penguin | | Penguin
+Snake | | Snake
+Crocodile | croc | Crocodile
+Turtle | | Turtle
+Frog | | Frog
+Butterfly | | Butterfly
+Bee | | Bee
+Spider | | Spider
+Ant | | Ant
+Kangaroo | | Kangaroo
+Koala | | Koala
+Panda | giant panda | Giant panda
+Camel | | Camel
+Hippopotamus | hippo | Hippopotamus
+Rhinoceros | rhino | Rhinoceros
+Cheetah | | Cheetah
+Leopard | | Leopard
+Otter | | Otter
+Beaver | | Beaver
+Hedgehog | | Hedgehog
+Bat | | Bat
+Squirrel | | Squirrel
+Octopus | | Octopus
+Jellyfish | | Jellyfish
+Seahorse | | Seahorse
+Platypus | | Platypus
+Pangolin | | Pangolin
+Axolotl | | Axolotl
+Okapi | | Okapi
+Narwhal | | Narwhal
+Quokka | | Quokka
+Tardigrade | water bear | Tardigrade
+Fossa | | Fossa (animal)
+Saiga | saiga antelope | Saiga antelope
+Dugong | | Dugong
+Capybara | | Capybara
+Aye-aye | ayeaye | Aye-aye
+Wombat | | Wombat
+Meerkat | | Meerkat
+Lemur | | Lemur
+Armadillo | | Armadillo
+Sloth | | Sloth
+Flamingo | | Flamingo

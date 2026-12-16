@@ -1,0 +1,995 @@
+{
+  "id": "countries",
+  "prompt": "Name a country",
+  "type": "factual",
+  "answers": [
+    {
+      "name": "United States",
+      "aliases": [
+        "'Murica",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "U.S. of America",
+        "US of A",
+        "US of America",
+        "United States of America",
+        "the States",
+        "the U.S.",
+        "the U.S. of A",
+        "the U.S. of America",
+        "the U.S.A.",
+        "the US",
+        "the US of A",
+        "the US of America",
+        "the USA",
+        "the United States",
+        "the United States of America"
+      ],
+      "depth": 0
+    },
+    {
+      "name": "Iran",
+      "aliases": [
+        "IRI",
+        "Islamic Rep. Iran",
+        "Islamic Republic of Iran"
+      ],
+      "depth": 10
+    },
+    {
+      "name": "Cape Verde",
+      "aliases": [
+        "Cape Verde Islands",
+        "Republic of Cabo Verde",
+        "Republic of Cape Verde"
+      ],
+      "depth": 20
+    },
+    {
+      "name": "United Kingdom",
+      "aliases": [
+        "G B",
+        "Great Britain",
+        "Great Britain and Northern Ireland",
+        "U K",
+        "United Kingdom of Great Britain and Northern Ireland",
+        "the UK",
+        "the United Kingdom",
+        "the United Kingdom of Great Britain and Northern Ireland"
+      ],
+      "depth": 30
+    },
+    {
+      "name": "India",
+      "aliases": [
+        "Al Hind",
+        "Bharat Ganarajya",
+        "Bharata",
+        "Bharatvarsh",
+        "Hindoostan",
+        "Hindustan",
+        "Indostan",
+        "Republic of India",
+        "Tenjiku",
+        "Tianzhu"
+      ],
+      "depth": 40
+    },
+    {
+      "name": "Venezuela",
+      "aliases": [
+        "BR Venezuela",
+        "Bolivarian Republic of Venezuela",
+        "Republic of Venezuela"
+      ],
+      "depth": 51
+    },
+    {
+      "name": "Israel",
+      "aliases": [
+        "State of Israel",
+        "Yisrael"
+      ],
+      "depth": 61
+    },
+    {
+      "name": "People's Republic of China",
+      "aliases": [
+        "China PR",
+        "Communist China",
+        "P.R.C.",
+        "PR China",
+        "Red China",
+        "The PRC",
+        "the People's Republic of China"
+      ],
+      "depth": 71
+    },
+    {
+      "name": "Canada",
+      "aliases": [
+        "CAN"
+      ],
+      "depth": 81
+    },
+    {
+      "name": "Australia",
+      "aliases": [
+        "'Straya",
+        "Aussieland",
+        "Commonwealth of Australia",
+        "Down Under",
+        "New Holland",
+        "New Hollandia",
+        "Nova Hollandia",
+        "Stralia",
+        "Straya",
+        "Stria",
+        "The Commonwealth of Australia"
+      ],
+      "depth": 91
+    },
+    {
+      "name": "Russia",
+      "aliases": [
+        "Russian Federation"
+      ],
+      "depth": 101
+    },
+    {
+      "name": "Japan",
+      "aliases": [
+        "Iapan",
+        "Iapon",
+        "Land of Rising Sun",
+        "Land of the Rising Sun",
+        "Nihon-koku",
+        "Nippon-koku",
+        "State of Japan"
+      ],
+      "depth": 111
+    },
+    {
+      "name": "Germany",
+      "aliases": [
+        "BRD",
+        "DEU",
+        "FRG",
+        "Federal Republic of Germany"
+      ],
+      "depth": 121
+    },
+    {
+      "name": "Singapore",
+      "aliases": [
+        "Garden City",
+        "Lion City",
+        "Republic of Singapore",
+        "S'pore",
+        "Singapore City"
+      ],
+      "depth": 131
+    },
+    {
+      "name": "Argentina",
+      "aliases": [
+        "Argentine Republic",
+        "Republic of Argentina",
+        "Republica Argentina"
+      ],
+      "depth": 141
+    },
+    {
+      "name": "United Arab Emirates",
+      "aliases": [
+        "Emirates",
+        "U.A.E.",
+        "the Emirates",
+        "the U.A.E.",
+        "the UAE",
+        "the United Arab Emirates"
+      ],
+      "depth": 152
+    },
+    {
+      "name": "Spain",
+      "aliases": [
+        "Kingdom of Spain"
+      ],
+      "depth": 162
+    },
+    {
+      "name": "Turkey",
+      "aliases": [
+        "Republic of Turkey",
+        "Republic of Türkiye"
+      ],
+      "depth": 172
+    },
+    {
+      "name": "Taiwan",
+      "aliases": [
+        "China, Republic of",
+        "Chinese Republic",
+        "Chinese Taipei",
+        "Chunghwa Minkuo",
+        "Chunghwa Minkwo",
+        "Free China",
+        "Nationalist China",
+        "ROC",
+        "Republic of China",
+        "Republic of China (Taiwan)",
+        "TWN",
+        "Taiwan ROC",
+        "The ROC"
+      ],
+      "depth": 182
+    },
+    {
+      "name": "France",
+      "aliases": [
+        "French Republic"
+      ],
+      "depth": 192
+    },
+    {
+      "name": "Brazil",
+      "aliases": [
+        "Federative Republic of Brazil"
+      ],
+      "depth": 202
+    },
+    {
+      "name": "Pakistan",
+      "aliases": [
+        "Hồi Quốc",
+        "Islamic Republic of Pakistan",
+        "Republic of Pakistan",
+        "Tây Hồi"
+      ],
+      "depth": 212
+    },
+    {
+      "name": "Czech Republic",
+      "aliases": [
+        "Czechia",
+        "the Czech Republic"
+      ],
+      "depth": 222
+    },
+    {
+      "name": "Mexico",
+      "aliases": [
+        "MXN",
+        "Mexican Republic",
+        "Mexican United States",
+        "US of M",
+        "United Mexican States",
+        "United States of Mexico"
+      ],
+      "depth": 232
+    },
+    {
+      "name": "Philippines",
+      "aliases": [
+        "Philippine Islands",
+        "Republic of the Philippines",
+        "The Philippines"
+      ],
+      "depth": 242
+    },
+    {
+      "name": "Morocco",
+      "aliases": [
+        "Kingdom of Morocco",
+        "Lmaġrib",
+        "Maroc",
+        "Marocco",
+        "al-Maġrib"
+      ],
+      "depth": 253
+    },
+    {
+      "name": "Indonesia",
+      "aliases": [
+        "Republic of Indonesia"
+      ],
+      "depth": 263
+    },
+    {
+      "name": "Saudi Arabia",
+      "aliases": [
+        "Kingdom of Saudi Arabia",
+        "Saudi"
+      ],
+      "depth": 273
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "aliases": [
+        "COD",
+        "Congo (Kinshasa)",
+        "D.R.C.",
+        "DR Congo",
+        "DRC",
+        "Dem. Rep. Congo",
+        "Dem. Republic of Congo",
+        "Dem. Republic of the Congo",
+        "Democratic Republic of Congo"
+      ],
+      "depth": 283
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "aliases": [
+        "B&H",
+        "Bosnia & Herzegovina",
+        "Bosnia and Hercegovina",
+        "Bosnia-Herzegovina"
+      ],
+      "depth": 293
+    },
+    {
+      "name": "New Zealand",
+      "aliases": [
+        "Aotearoa New Zealand",
+        "Dominion of New Zealand",
+        "NZL"
+      ],
+      "depth": 303
+    },
+    {
+      "name": "South Africa",
+      "aliases": [
+        "R.S.A.",
+        "RSA",
+        "Republic of South Africa",
+        "zaf"
+      ],
+      "depth": 313
+    },
+    {
+      "name": "North Korea",
+      "aliases": [
+        "DPR Korea",
+        "DPRK",
+        "Democratic People's Republic of Korea",
+        "N. Korea"
+      ],
+      "depth": 323
+    },
+    {
+      "name": "Switzerland",
+      "aliases": [
+        "Confoederatio Helvetica",
+        "Swiss",
+        "Swiss Confederation"
+      ],
+      "depth": 333
+    },
+    {
+      "name": "Kazakhstan",
+      "aliases": [
+        "Republic of Kazakhstan",
+        "Republic of Qazaqstan"
+      ],
+      "depth": 343
+    },
+    {
+      "name": "Italy",
+      "aliases": [
+        "Italian Republic",
+        "Republic of Italy"
+      ],
+      "depth": 354
+    },
+    {
+      "name": "Bangladesh",
+      "aliases": [
+        "Bangla Desh",
+        "Country of Bengal",
+        "Land of Bengal",
+        "People's Republic of Bangladesh"
+      ],
+      "depth": 364
+    },
+    {
+      "name": "Norway",
+      "aliases": [
+        "Kingdom of Norway"
+      ],
+      "depth": 374
+    },
+    {
+      "name": "Mauritius",
+      "aliases": [
+        "MRI",
+        "Maurice",
+        "Moris",
+        "Republic of Mauritius"
+      ],
+      "depth": 384
+    },
+    {
+      "name": "Afghanistan",
+      "aliases": [
+        "Affghanistan",
+        "Affghanisthan",
+        "Affghaunistan",
+        "Afghania",
+        "Afghanisthan",
+        "Afghaunistan",
+        "Afghaunistaun"
+      ],
+      "depth": 394
+    },
+    {
+      "name": "Poland",
+      "aliases": [
+        "Republic of Poland"
+      ],
+      "depth": 404
+    },
+    {
+      "name": "Cyprus",
+      "aliases": [
+        "Greek Administration of Southern Cyprus",
+        "Greek Cypriot State",
+        "Republic of Cyprus"
+      ],
+      "depth": 414
+    },
+    {
+      "name": "Lebanon",
+      "aliases": [
+        "Lebanese Republic",
+        "Lubnan",
+        "Republic of Lebanon",
+        "State of Lebanon"
+      ],
+      "depth": 424
+    },
+    {
+      "name": "Vietnam",
+      "aliases": [
+        "SRV",
+        "Socialist Republic of Viet Nam",
+        "VIE",
+        "VNM"
+      ],
+      "depth": 434
+    },
+    {
+      "name": "Sweden",
+      "aliases": [
+        "Kingdom of Sweden",
+        "Swedish Kingdom"
+      ],
+      "depth": 444
+    },
+    {
+      "name": "Ukraine",
+      "aliases": [
+        "Ukr.",
+        "Ukrainia",
+        "Ukraïna"
+      ],
+      "depth": 455
+    },
+    {
+      "name": "Palestine",
+      "aliases": [
+        "PSE",
+        "State of Palestine"
+      ],
+      "depth": 465
+    },
+    {
+      "name": "Monaco",
+      "aliases": [
+        "Fort-Hercule",
+        "Mùnegu",
+        "Principality and Diocese of Monaco",
+        "Principality of Monaco",
+        "Principato di Monaco",
+        "Principatu de Mu̍negu",
+        "Principauté de Monaco",
+        "Prinçipatu de Mùnegu"
+      ],
+      "depth": 475
+    },
+    {
+      "name": "Portugal",
+      "aliases": [
+        "POR",
+        "Portuguese Republic"
+      ],
+      "depth": 485
+    },
+    {
+      "name": "Malaysia",
+      "aliases": [
+        "Federation of Malaysia",
+        "Malaysia Federation"
+      ],
+      "depth": 495
+    },
+    {
+      "name": "Georgia",
+      "aliases": [
+        "Georgia (Sakartvelo)",
+        "Georgia (country)",
+        "Republic of Georgia",
+        "Sakartvelo"
+      ],
+      "depth": 505
+    },
+    {
+      "name": "Sri Lanka",
+      "aliases": [
+        "Ceylan",
+        "Democratic Socialist Republic of Sri Lanka",
+        "Lanka, Sri",
+        "SRI",
+        "Serendib",
+        "Srilanka",
+        "Taprobane",
+        "lke",
+        "sri"
+      ],
+      "depth": 515
+    },
+    {
+      "name": "Egypt",
+      "aliases": [
+        "Arab Rep. Egypt",
+        "Arab Republic of Egypt",
+        "Misr",
+        "Rep. Egypt",
+        "Republic of Egypt"
+      ],
+      "depth": 525
+    },
+    {
+      "name": "Uzbekistan",
+      "aliases": [
+        "Republic of Uzbekistan"
+      ],
+      "depth": 535
+    },
+    {
+      "name": "Nepal",
+      "aliases": [
+        "Bal-bo",
+        "Bal-po'i yul",
+        "Bal-yul",
+        "Balbo",
+        "Balpo",
+        "Balpo-yul",
+        "Federal Democratic Republic of Nepal",
+        "Naipala",
+        "Naipál",
+        "Naipála",
+        "Ne-pel",
+        "Necbal",
+        "Nehpal",
+        "Nei-pal",
+        "Nekbal",
+        "Nekpal",
+        "Nepall",
+        "Nepaul",
+        "Nercerri",
+        "Ni-po-lo",
+        "Ni-po-louo",
+        "Niepal",
+        "Nipal",
+        "Népaal",
+        "Pa-eul-pou",
+        "Pa-le-pou",
+        "Pa-lo-pou",
+        "Pai-pou",
+        "Palpa",
+        "Palpou",
+        "Paï-pou"
+      ],
+      "depth": 545
+    },
+    {
+      "name": "South Korea",
+      "aliases": [
+        "Choson",
+        "Daehan Minguk",
+        "Daehanminguk",
+        "Hanguk",
+        "Korea (South)",
+        "Korea Republic",
+        "Rep. Korea",
+        "Republic of Korea",
+        "S. Korea",
+        "Silla"
+      ],
+      "depth": 556
+    },
+    {
+      "name": "Croatia",
+      "aliases": [
+        "Republic of Croatia"
+      ],
+      "depth": 566
+    },
+    {
+      "name": "Malta",
+      "aliases": [
+        "Republic of Malta"
+      ],
+      "depth": 576
+    },
+    {
+      "name": "Myanmar",
+      "aliases": [
+        "Birmania",
+        "MMR",
+        "Republic of the Union of Myanmar",
+        "Union of Burma"
+      ],
+      "depth": 586
+    },
+    {
+      "name": "Thailand",
+      "aliases": [
+        "Kingdom of Siam",
+        "Kingdom of Thailand",
+        "Prathet Thai",
+        "Ratcha-anachak Thai",
+        "Thai",
+        "The Kingdom of Siam",
+        "The Kingdom of Thailand"
+      ],
+      "depth": 596
+    },
+    {
+      "name": "Belgium",
+      "aliases": [
+        "Kingdom of Belgium"
+      ],
+      "depth": 606
+    },
+    {
+      "name": "Albania",
+      "aliases": [
+        "People's Republic of Albania",
+        "People's Socialist Republic of Albania",
+        "Republic of Albania",
+        "Republika Popullore Socialiste e Shqiperise",
+        "Republika Popullore e Shqiperise",
+        "Shqipërisë"
+      ],
+      "depth": 616
+    },
+    {
+      "name": "Armenia",
+      "aliases": [
+        "Hayastani Hanrapetut’yun",
+        "Republic of Armenia"
+      ],
+      "depth": 626
+    },
+    {
+      "name": "Nigeria",
+      "aliases": [
+        "Federal Republic of Nigeria",
+        "Naija"
+      ],
+      "depth": 636
+    },
+    {
+      "name": "Cuba",
+      "aliases": [
+        "Republic of Cuba"
+      ],
+      "depth": 646
+    },
+    {
+      "name": "Syria",
+      "aliases": [
+        "Syrian Arab Republic",
+        "Sūriyā"
+      ],
+      "depth": 657
+    },
+    {
+      "name": "Algeria",
+      "aliases": [
+        "Djazaïr",
+        "Dzayer",
+        "People's Democratic Republic of Algeria"
+      ],
+      "depth": 667
+    },
+    {
+      "name": "Colombia",
+      "aliases": [
+        "Republic of Colombia",
+        "The Republic of Colombia"
+      ],
+      "depth": 677
+    },
+    {
+      "name": "Bahrain",
+      "aliases": [
+        "Bahrein Islands",
+        "Dawlat al-Bahrain",
+        "ISO 3166-1:BH",
+        "Kingdom of Bahrain",
+        "Mamlakat al-Baḥrayn"
+      ],
+      "depth": 687
+    },
+    {
+      "name": "Azerbaijan",
+      "aliases": [
+        "Republic of Azerbaijan"
+      ],
+      "depth": 697
+    },
+    {
+      "name": "Serbia",
+      "aliases": [
+        "Republic of Serbia"
+      ],
+      "depth": 707
+    },
+    {
+      "name": "Kosovo",
+      "aliases": [
+        "RKS",
+        "Republic of Kosovo"
+      ],
+      "depth": 717
+    },
+    {
+      "name": "Yemen",
+      "aliases": [
+        "Rep. Yemen",
+        "Republic of Yemen"
+      ],
+      "depth": 727
+    },
+    {
+      "name": "Iceland",
+      "aliases": [
+        "Icelandic republic",
+        "Isl.",
+        "Republic of Iceland",
+        "Ysland"
+      ],
+      "depth": 737
+    },
+    {
+      "name": "Hungary",
+      "aliases": [],
+      "depth": 747
+    },
+    {
+      "name": "Iraq",
+      "aliases": [
+        "Republic of Iraq"
+      ],
+      "depth": 758
+    },
+    {
+      "name": "Oman",
+      "aliases": [
+        "Sultanate of Oman",
+        "Uman",
+        "omn"
+      ],
+      "depth": 768
+    },
+    {
+      "name": "Somalia",
+      "aliases": [
+        "Federal Republic of Somalia"
+      ],
+      "depth": 778
+    },
+    {
+      "name": "Ethiopia",
+      "aliases": [
+        "Federal Democratic Republic of Ethiopia"
+      ],
+      "depth": 788
+    },
+    {
+      "name": "Greece",
+      "aliases": [
+        "Greek Republic",
+        "Hellas, Greece",
+        "Hellenic Republic"
+      ],
+      "depth": 798
+    },
+    {
+      "name": "Guyana",
+      "aliases": [
+        "Co-operative Republic of Guyana",
+        "Republic of Guyana"
+      ],
+      "depth": 808
+    },
+    {
+      "name": "Belarus",
+      "aliases": [
+        "Belorussia",
+        "Bielaruś",
+        "Bielorussia",
+        "Byeloruss",
+        "Byelorussia",
+        "Republic of Belarus",
+        "Respublika Belarus'",
+        "Respublika Bielaruś",
+        "White Russia",
+        "White Ruthenia"
+      ],
+      "depth": 818
+    },
+    {
+      "name": "Ivory Coast",
+      "aliases": [
+        "Cote Ivoire",
+        "Cote d'Ivoire",
+        "Cote d'lvoire",
+        "Cote-d'Ivoire",
+        "Côte-d'Ivoire",
+        "Republic of Cote d'Ivoire",
+        "Republic of Côte d'Ivoire",
+        "Republic of Ivory Coast",
+        "Republic of the Ivory Coast",
+        "The Ivory Coast"
+      ],
+      "depth": 828
+    },
+    {
+      "name": "Romania",
+      "aliases": [
+        "Roumania",
+        "Rumania"
+      ],
+      "depth": 838
+    },
+    {
+      "name": "Austria",
+      "aliases": [
+        "Republic of Austria"
+      ],
+      "depth": 848
+    },
+    {
+      "name": "Montenegro",
+      "aliases": [
+        "Cernogoria",
+        "Republic of Montenegro"
+      ],
+      "depth": 859
+    },
+    {
+      "name": "Finland",
+      "aliases": [
+        "Finnia",
+        "Land of Thousand Lakes",
+        "Republic of Finland",
+        "Republiken Finland",
+        "Suomen tasavalta"
+      ],
+      "depth": 869
+    },
+    {
+      "name": "Maldives",
+      "aliases": [
+        "MDV",
+        "Republic of Maldives"
+      ],
+      "depth": 879
+    },
+    {
+      "name": "Bulgaria",
+      "aliases": [
+        "Bulgarian Republic",
+        "Republic of Bulgaria"
+      ],
+      "depth": 889
+    },
+    {
+      "name": "Qatar",
+      "aliases": [
+        "State of Qatar",
+        "qat"
+      ],
+      "depth": 899
+    },
+    {
+      "name": "Burkina Faso",
+      "aliases": [
+        "Republic of Burkina Faso",
+        "Republic of Upper Volta (-1984)"
+      ],
+      "depth": 909
+    },
+    {
+      "name": "Ghana",
+      "aliases": [],
+      "depth": 919
+    },
+    {
+      "name": "Lithuania",
+      "aliases": [
+        "Republic of Lithuania"
+      ],
+      "depth": 929
+    },
+    {
+      "name": "Kyrgyzstan",
+      "aliases": [
+        "Kyrgyz Republic"
+      ],
+      "depth": 939
+    },
+    {
+      "name": "Senegal",
+      "aliases": [
+        "Republic of Senegal"
+      ],
+      "depth": 949
+    },
+    {
+      "name": "Haiti",
+      "aliases": [
+        "Ayiti",
+        "HAI",
+        "Haitian Republic",
+        "Hayti",
+        "Republic of Haiti"
+      ],
+      "depth": 960
+    },
+    {
+      "name": "Ireland",
+      "aliases": [
+        "Irish Republic",
+        "Republic of Ireland",
+        "Southern Ireland"
+      ],
+      "depth": 970
+    },
+    {
+      "name": "Liechtenstein",
+      "aliases": [
+        "Principality of Liechtenstein"
+      ],
+      "depth": 980
+    },
+    {
+      "name": "Mongolia",
+      "aliases": [
+        "Mongol State",
+        "State of Mongolia"
+      ],
+      "depth": 990
+    },
+    {
+      "name": "Jordan",
+      "aliases": [
+        "Giordania",
+        "HKJ",
+        "Hashemite Kingdom of Jordan",
+        "ISO 3166-1:JO",
+        "Kingdom of Jordan",
+        "State of Jordan",
+        "Yarden"
+      ],
+      "depth": 1000
+    }
+  ]
+}

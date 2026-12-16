@@ -1,0 +1,29 @@
+cap: 100
+min_answers: 30
+pageviews_from: "2025120100"
+pageviews_to: "2026113000"
+
+prompts:
+  - id: countries
+    type: factual
+    prompt: Name a country
+    source: wikidata
+    wikidata:
+      instance_of: Q3624078
+      exclude_ended: true
+      popularity: pageviews
+
+  - id: words-st5
+    type: word
+    prompt: A 5-letter word starting with ST
+    source: wordfreq
+    wordfreq:
+      dictionary: Sources/MyNotch/Games/SpellingBee/enable.txt
+      pattern: "^st[a-z]{3}$"
+
+  - id: animals
+    type: category
+    prompt: Name an animal
+    source: pageviews
+    pageviews:
+      list: lists/animals.txt

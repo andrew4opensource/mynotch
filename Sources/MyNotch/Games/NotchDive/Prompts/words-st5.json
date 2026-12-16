@@ -1,0 +1,507 @@
+{
+  "id": "words-st5",
+  "prompt": "A 5-letter word starting with ST",
+  "type": "word",
+  "answers": [
+    {
+      "name": "still",
+      "aliases": [],
+      "depth": 0
+    },
+    {
+      "name": "state",
+      "aliases": [],
+      "depth": 10
+    },
+    {
+      "name": "start",
+      "aliases": [],
+      "depth": 20
+    },
+    {
+      "name": "story",
+      "aliases": [],
+      "depth": 30
+    },
+    {
+      "name": "study",
+      "aliases": [],
+      "depth": 40
+    },
+    {
+      "name": "stand",
+      "aliases": [],
+      "depth": 51
+    },
+    {
+      "name": "stuff",
+      "aliases": [],
+      "depth": 61
+    },
+    {
+      "name": "style",
+      "aliases": [],
+      "depth": 71
+    },
+    {
+      "name": "stage",
+      "aliases": [],
+      "depth": 81
+    },
+    {
+      "name": "staff",
+      "aliases": [],
+      "depth": 91
+    },
+    {
+      "name": "store",
+      "aliases": [],
+      "depth": 101
+    },
+    {
+      "name": "stock",
+      "aliases": [],
+      "depth": 111
+    },
+    {
+      "name": "stars",
+      "aliases": [],
+      "depth": 121
+    },
+    {
+      "name": "stone",
+      "aliases": [],
+      "depth": 131
+    },
+    {
+      "name": "stick",
+      "aliases": [],
+      "depth": 141
+    },
+    {
+      "name": "steps",
+      "aliases": [],
+      "depth": 152
+    },
+    {
+      "name": "steel",
+      "aliases": [],
+      "depth": 162
+    },
+    {
+      "name": "stuck",
+      "aliases": [],
+      "depth": 172
+    },
+    {
+      "name": "storm",
+      "aliases": [],
+      "depth": 182
+    },
+    {
+      "name": "stood",
+      "aliases": [],
+      "depth": 192
+    },
+    {
+      "name": "steam",
+      "aliases": [],
+      "depth": 202
+    },
+    {
+      "name": "steal",
+      "aliases": [],
+      "depth": 212
+    },
+    {
+      "name": "stops",
+      "aliases": [],
+      "depth": 222
+    },
+    {
+      "name": "strip",
+      "aliases": [],
+      "depth": 232
+    },
+    {
+      "name": "stats",
+      "aliases": [],
+      "depth": 242
+    },
+    {
+      "name": "stays",
+      "aliases": [],
+      "depth": 253
+    },
+    {
+      "name": "stole",
+      "aliases": [],
+      "depth": 263
+    },
+    {
+      "name": "stake",
+      "aliases": [],
+      "depth": 273
+    },
+    {
+      "name": "stamp",
+      "aliases": [],
+      "depth": 283
+    },
+    {
+      "name": "stack",
+      "aliases": [],
+      "depth": 293
+    },
+    {
+      "name": "stark",
+      "aliases": [],
+      "depth": 303
+    },
+    {
+      "name": "steep",
+      "aliases": [],
+      "depth": 313
+    },
+    {
+      "name": "straw",
+      "aliases": [],
+      "depth": 323
+    },
+    {
+      "name": "steak",
+      "aliases": [],
+      "depth": 333
+    },
+    {
+      "name": "stare",
+      "aliases": [],
+      "depth": 343
+    },
+    {
+      "name": "stern",
+      "aliases": [],
+      "depth": 354
+    },
+    {
+      "name": "stiff",
+      "aliases": [],
+      "depth": 364
+    },
+    {
+      "name": "stunt",
+      "aliases": [],
+      "depth": 374
+    },
+    {
+      "name": "stems",
+      "aliases": [],
+      "depth": 384
+    },
+    {
+      "name": "sting",
+      "aliases": [],
+      "depth": 394
+    },
+    {
+      "name": "stall",
+      "aliases": [],
+      "depth": 404
+    },
+    {
+      "name": "strap",
+      "aliases": [],
+      "depth": 414
+    },
+    {
+      "name": "stray",
+      "aliases": [],
+      "depth": 424
+    },
+    {
+      "name": "stoke",
+      "aliases": [],
+      "depth": 434
+    },
+    {
+      "name": "steer",
+      "aliases": [],
+      "depth": 444
+    },
+    {
+      "name": "stove",
+      "aliases": [],
+      "depth": 455
+    },
+    {
+      "name": "stain",
+      "aliases": [],
+      "depth": 465
+    },
+    {
+      "name": "stein",
+      "aliases": [],
+      "depth": 475
+    },
+    {
+      "name": "stint",
+      "aliases": [],
+      "depth": 485
+    },
+    {
+      "name": "stash",
+      "aliases": [],
+      "depth": 495
+    },
+    {
+      "name": "stool",
+      "aliases": [],
+      "depth": 505
+    },
+    {
+      "name": "stalk",
+      "aliases": [],
+      "depth": 515
+    },
+    {
+      "name": "stink",
+      "aliases": [],
+      "depth": 525
+    },
+    {
+      "name": "stout",
+      "aliases": [],
+      "depth": 535
+    },
+    {
+      "name": "stump",
+      "aliases": [],
+      "depth": 545
+    },
+    {
+      "name": "stale",
+      "aliases": [],
+      "depth": 556
+    },
+    {
+      "name": "studs",
+      "aliases": [],
+      "depth": 566
+    },
+    {
+      "name": "stony",
+      "aliases": [],
+      "depth": 576
+    },
+    {
+      "name": "stung",
+      "aliases": [],
+      "depth": 586
+    },
+    {
+      "name": "stair",
+      "aliases": [],
+      "depth": 596
+    },
+    {
+      "name": "stomp",
+      "aliases": [],
+      "depth": 606
+    },
+    {
+      "name": "stead",
+      "aliases": [],
+      "depth": 616
+    },
+    {
+      "name": "strut",
+      "aliases": [],
+      "depth": 626
+    },
+    {
+      "name": "stoic",
+      "aliases": [],
+      "depth": 636
+    },
+    {
+      "name": "stoop",
+      "aliases": [],
+      "depth": 646
+    },
+    {
+      "name": "stabs",
+      "aliases": [],
+      "depth": 657
+    },
+    {
+      "name": "stave",
+      "aliases": [],
+      "depth": 667
+    },
+    {
+      "name": "stirs",
+      "aliases": [],
+      "depth": 677
+    },
+    {
+      "name": "steed",
+      "aliases": [],
+      "depth": 687
+    },
+    {
+      "name": "stuns",
+      "aliases": [],
+      "depth": 697
+    },
+    {
+      "name": "stork",
+      "aliases": [],
+      "depth": 707
+    },
+    {
+      "name": "stubs",
+      "aliases": [],
+      "depth": 717
+    },
+    {
+      "name": "stank",
+      "aliases": [],
+      "depth": 727
+    },
+    {
+      "name": "stipe",
+      "aliases": [],
+      "depth": 737
+    },
+    {
+      "name": "strep",
+      "aliases": [],
+      "depth": 747
+    },
+    {
+      "name": "stade",
+      "aliases": [],
+      "depth": 758
+    },
+    {
+      "name": "stews",
+      "aliases": [],
+      "depth": 768
+    },
+    {
+      "name": "sturt",
+      "aliases": [],
+      "depth": 778
+    },
+    {
+      "name": "staid",
+      "aliases": [],
+      "depth": 788
+    },
+    {
+      "name": "stags",
+      "aliases": [],
+      "depth": 798
+    },
+    {
+      "name": "staph",
+      "aliases": [],
+      "depth": 808
+    },
+    {
+      "name": "strum",
+      "aliases": [],
+      "depth": 818
+    },
+    {
+      "name": "stile",
+      "aliases": [],
+      "depth": 828
+    },
+    {
+      "name": "stunk",
+      "aliases": [],
+      "depth": 838
+    },
+    {
+      "name": "stilt",
+      "aliases": [],
+      "depth": 848
+    },
+    {
+      "name": "stele",
+      "aliases": [],
+      "depth": 859
+    },
+    {
+      "name": "stang",
+      "aliases": [],
+      "depth": 869
+    },
+    {
+      "name": "stupa",
+      "aliases": [],
+      "depth": 879
+    },
+    {
+      "name": "strop",
+      "aliases": [],
+      "depth": 889
+    },
+    {
+      "name": "stoma",
+      "aliases": [],
+      "depth": 899
+    },
+    {
+      "name": "stour",
+      "aliases": [],
+      "depth": 909
+    },
+    {
+      "name": "steno",
+      "aliases": [],
+      "depth": 919
+    },
+    {
+      "name": "stela",
+      "aliases": [],
+      "depth": 929
+    },
+    {
+      "name": "stich",
+      "aliases": [],
+      "depth": 939
+    },
+    {
+      "name": "stoat",
+      "aliases": [],
+      "depth": 949
+    },
+    {
+      "name": "stane",
+      "aliases": [],
+      "depth": 960
+    },
+    {
+      "name": "stull",
+      "aliases": [],
+      "depth": 970
+    },
+    {
+      "name": "stows",
+      "aliases": [],
+      "depth": 980
+    },
+    {
+      "name": "stirk",
+      "aliases": [],
+      "depth": 990
+    },
+    {
+      "name": "stria",
+      "aliases": [],
+      "depth": 1000
+    }
+  ]
+}

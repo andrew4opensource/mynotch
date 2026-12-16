@@ -1,0 +1,384 @@
+{
+  "id": "animals",
+  "prompt": "Name an animal",
+  "type": "category",
+  "answers": [
+    {
+      "name": "Cat",
+      "aliases": [],
+      "depth": 0
+    },
+    {
+      "name": "Dog",
+      "aliases": [],
+      "depth": 14
+    },
+    {
+      "name": "Axolotl",
+      "aliases": [],
+      "depth": 29
+    },
+    {
+      "name": "Capybara",
+      "aliases": [],
+      "depth": 43
+    },
+    {
+      "name": "Lion",
+      "aliases": [],
+      "depth": 58
+    },
+    {
+      "name": "Tiger",
+      "aliases": [],
+      "depth": 72
+    },
+    {
+      "name": "Panda",
+      "aliases": [
+        "giant panda"
+      ],
+      "depth": 87
+    },
+    {
+      "name": "Wolf",
+      "aliases": [],
+      "depth": 101
+    },
+    {
+      "name": "Horse",
+      "aliases": [],
+      "depth": 116
+    },
+    {
+      "name": "Elephant",
+      "aliases": [],
+      "depth": 130
+    },
+    {
+      "name": "Squirrel",
+      "aliases": [],
+      "depth": 145
+    },
+    {
+      "name": "Platypus",
+      "aliases": [],
+      "depth": 159
+    },
+    {
+      "name": "Tardigrade",
+      "aliases": [
+        "water bear"
+      ],
+      "depth": 174
+    },
+    {
+      "name": "Chicken",
+      "aliases": [
+        "hen",
+        "rooster"
+      ],
+      "depth": 188
+    },
+    {
+      "name": "Snake",
+      "aliases": [],
+      "depth": 203
+    },
+    {
+      "name": "Cheetah",
+      "aliases": [],
+      "depth": 217
+    },
+    {
+      "name": "Hippopotamus",
+      "aliases": [
+        "hippo"
+      ],
+      "depth": 232
+    },
+    {
+      "name": "Cow",
+      "aliases": [
+        "cattle",
+        "ox"
+      ],
+      "depth": 246
+    },
+    {
+      "name": "Bat",
+      "aliases": [],
+      "depth": 261
+    },
+    {
+      "name": "Octopus",
+      "aliases": [],
+      "depth": 275
+    },
+    {
+      "name": "Gorilla",
+      "aliases": [],
+      "depth": 290
+    },
+    {
+      "name": "Penguin",
+      "aliases": [],
+      "depth": 304
+    },
+    {
+      "name": "Fox",
+      "aliases": [],
+      "depth": 319
+    },
+    {
+      "name": "Rabbit",
+      "aliases": [
+        "bunny"
+      ],
+      "depth": 333
+    },
+    {
+      "name": "Leopard",
+      "aliases": [],
+      "depth": 348
+    },
+    {
+      "name": "Shark",
+      "aliases": [],
+      "depth": 362
+    },
+    {
+      "name": "Quokka",
+      "aliases": [],
+      "depth": 377
+    },
+    {
+      "name": "Narwhal",
+      "aliases": [],
+      "depth": 391
+    },
+    {
+      "name": "Pangolin",
+      "aliases": [],
+      "depth": 406
+    },
+    {
+      "name": "Giraffe",
+      "aliases": [],
+      "depth": 420
+    },
+    {
+      "name": "Bear",
+      "aliases": [],
+      "depth": 435
+    },
+    {
+      "name": "Jellyfish",
+      "aliases": [],
+      "depth": 449
+    },
+    {
+      "name": "Deer",
+      "aliases": [],
+      "depth": 464
+    },
+    {
+      "name": "Beaver",
+      "aliases": [],
+      "depth": 478
+    },
+    {
+      "name": "Kangaroo",
+      "aliases": [],
+      "depth": 493
+    },
+    {
+      "name": "Koala",
+      "aliases": [],
+      "depth": 507
+    },
+    {
+      "name": "Goat",
+      "aliases": [],
+      "depth": 522
+    },
+    {
+      "name": "Pig",
+      "aliases": [
+        "hog",
+        "swine"
+      ],
+      "depth": 536
+    },
+    {
+      "name": "Chimpanzee",
+      "aliases": [
+        "chimp"
+      ],
+      "depth": 551
+    },
+    {
+      "name": "Monkey",
+      "aliases": [],
+      "depth": 565
+    },
+    {
+      "name": "Sheep",
+      "aliases": [],
+      "depth": 580
+    },
+    {
+      "name": "Frog",
+      "aliases": [],
+      "depth": 594
+    },
+    {
+      "name": "Spider",
+      "aliases": [],
+      "depth": 609
+    },
+    {
+      "name": "Crocodile",
+      "aliases": [
+        "croc"
+      ],
+      "depth": 623
+    },
+    {
+      "name": "Okapi",
+      "aliases": [],
+      "depth": 638
+    },
+    {
+      "name": "Owl",
+      "aliases": [],
+      "depth": 652
+    },
+    {
+      "name": "Camel",
+      "aliases": [],
+      "depth": 667
+    },
+    {
+      "name": "Armadillo",
+      "aliases": [],
+      "depth": 681
+    },
+    {
+      "name": "Rhinoceros",
+      "aliases": [
+        "rhino"
+      ],
+      "depth": 696
+    },
+    {
+      "name": "Hedgehog",
+      "aliases": [],
+      "depth": 710
+    },
+    {
+      "name": "Dolphin",
+      "aliases": [],
+      "depth": 725
+    },
+    {
+      "name": "Otter",
+      "aliases": [],
+      "depth": 739
+    },
+    {
+      "name": "Sloth",
+      "aliases": [],
+      "depth": 754
+    },
+    {
+      "name": "Turtle",
+      "aliases": [],
+      "depth": 768
+    },
+    {
+      "name": "Butterfly",
+      "aliases": [],
+      "depth": 783
+    },
+    {
+      "name": "Meerkat",
+      "aliases": [],
+      "depth": 797
+    },
+    {
+      "name": "Duck",
+      "aliases": [],
+      "depth": 812
+    },
+    {
+      "name": "Bee",
+      "aliases": [],
+      "depth": 826
+    },
+    {
+      "name": "Dugong",
+      "aliases": [],
+      "depth": 841
+    },
+    {
+      "name": "Ant",
+      "aliases": [],
+      "depth": 855
+    },
+    {
+      "name": "Whale",
+      "aliases": [],
+      "depth": 870
+    },
+    {
+      "name": "Wombat",
+      "aliases": [],
+      "depth": 884
+    },
+    {
+      "name": "Zebra",
+      "aliases": [],
+      "depth": 899
+    },
+    {
+      "name": "Flamingo",
+      "aliases": [],
+      "depth": 913
+    },
+    {
+      "name": "Seahorse",
+      "aliases": [],
+      "depth": 928
+    },
+    {
+      "name": "Lemur",
+      "aliases": [],
+      "depth": 942
+    },
+    {
+      "name": "Eagle",
+      "aliases": [],
+      "depth": 957
+    },
+    {
+      "name": "Fossa",
+      "aliases": [],
+      "depth": 971
+    },
+    {
+      "name": "Aye-aye",
+      "aliases": [
+        "ayeaye"
+      ],
+      "depth": 986
+    },
+    {
+      "name": "Saiga",
+      "aliases": [
+        "saiga antelope"
+      ],
+      "depth": 1000
+    }
+  ]
+}
