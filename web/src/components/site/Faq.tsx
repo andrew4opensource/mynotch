@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Reveal } from "./Reveal";
 
@@ -32,6 +35,61 @@ const FAQ = [
   },
 ];
 
+type Status = "idle" | "sending" | "sent" | "error";
+
+function AskForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/question", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: data.get("question"),
+          contact: data.get("contact"),
+          website: data.get("website"),
+        }),
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const field =
+    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[16px] text-white placeholder:text-white/35 outline-none transition-colors focus:border-white/30";
+
+  return (
+    <div className="mt-16">
+      <h3 className="text-[22px] font-semibold tracking-display">Still curious?</h3>
+      <p className="mt-2 text-[16px] text-white/60">Ask anything. Add an email or handle if you want a reply.</p>
+      <form onSubmit={onSubmit} className="mt-6 space-y-3">
+        <textarea name="question" required minLength={3} maxLength={1000} rows={4} placeholder="Your question" className={field} />
+        <input name="contact" maxLength={200} placeholder="Email or handle (optional)" className={field} />
+        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+        <div className="flex items-center gap-4">
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-black transition-opacity hover:opacity-85 disabled:opacity-50"
+          >
+            {status === "sending" ? "Sending…" : "Send question"}
+          </button>
+          {status === "sent" && <span className="text-[15px] text-white/60">Thanks, got it.</span>}
+          {status === "error" && <span className="text-[15px] text-red-400">Something went wrong. Try again.</span>}
+        </div>
+      </form>
+    </div>
+  );
+}
+
 export function Faq() {
   return (
     <section id="faq" className="scroll-mt-12 border-t border-white/[0.06] bg-black px-5 py-28 sm:py-36">
@@ -45,6 +103,7 @@ export function Faq() {
             </AccordionItem>
           ))}
         </Accordion>
+        <AskForm />
       </Reveal>
     </section>
   );
