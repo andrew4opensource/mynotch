@@ -4,7 +4,8 @@ export const site = {
   description:
     "A free, open source notch app for macOS. Approve Claude Code from the notch, see what's playing with live lyrics, keep files in a tray, and more.",
   githubUrl: "https://github.com/andrew4opensource/mynotch",
-  status: "Coming soon",
+  downloadUrl: "https://github.com/andrew4opensource/mynotch/releases/latest/download/MyNotch.dmg",
+  status: "Available",
   requirements: "macOS 26 or later",
   license: "MIT",
 };

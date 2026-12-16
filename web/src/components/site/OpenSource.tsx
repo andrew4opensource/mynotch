@@ -1,6 +1,6 @@
 import { GithubMark } from "@/components/notch/brand";
 import { site } from "@/lib/site";
-import { ComingSoonBadge, StarButton } from "./Cta";
+import { AvailabilityBadge, StarButton } from "./Cta";
 import { Reveal } from "./Reveal";
 
 export function OpenSource() {
@@ -23,7 +23,7 @@ export function OpenSource() {
         </p>
         <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row">
           <StarButton />
-          <ComingSoonBadge />
+          <AvailabilityBadge />
         </div>
       </Reveal>
     </section>

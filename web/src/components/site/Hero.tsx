@@ -9,7 +9,7 @@ import { Notch } from "@/components/notch/Notch";
 import { Desktop, ScaledStage } from "@/components/notch/Stage";
 import { useNotchDemo } from "@/components/notch/useNotchDemo";
 import { site } from "@/lib/site";
-import { ComingSoonBadge, StarButton } from "./Cta";
+import { AvailabilityBadge, DownloadButton } from "./Cta";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -64,7 +64,7 @@ export function Hero() {
   return (
     <section ref={root} id="top" className="relative flex h-dvh min-h-[680px] flex-col items-center overflow-hidden pt-24">
       <div className="hero-copy relative z-10 flex flex-col items-center px-6 text-center">
-        <ComingSoonBadge className="hero-fade" />
+        <AvailabilityBadge className="hero-fade" />
         <SplitText
           text={site.tagline}
           tag="h1"
@@ -78,7 +78,7 @@ export function Hero() {
           Approve Claude Code, see what&apos;s playing with live lyrics, and keep files close. All from the notch on your Mac.
         </p>
         <div className="hero-fade mt-8 flex items-center gap-4">
-          <StarButton />
+          <DownloadButton />
           <a href="#try" className="text-[15px] text-[#2997ff] hover:underline">
             Try it here ›
           </a>

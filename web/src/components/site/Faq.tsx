@@ -8,7 +8,7 @@ const FAQ = [
   },
   {
     q: "When can I download it?",
-    a: "Soon. It will be released on GitHub as a notarized download with automatic updates, plus a Homebrew cask. Star the repository to hear when it ships.",
+    a: "Now. Download the notarized DMG from the latest GitHub release, open it, and drag mynotch to Applications. It is signed and checked by Apple, so macOS opens it without a warning.",
   },
   {
     q: "How much does it cost?",

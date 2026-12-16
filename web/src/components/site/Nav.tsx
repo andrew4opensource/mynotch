@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { StarButton } from "./Cta";
+import { DownloadButton } from "./Cta";
 
 const LINKS = [
   { href: "#try", label: "Try" },
@@ -26,7 +26,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <StarButton size="sm" />
+          <DownloadButton size="sm" />
         </div>
       </nav>
     </header>
