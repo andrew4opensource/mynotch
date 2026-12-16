@@ -85,7 +85,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hero-device absolute inset-x-0 top-[470px] z-0 mx-auto w-[min(1180px,94vw)] origin-top sm:top-auto sm:bottom-0 sm:translate-y-[38%] [mask-image:linear-gradient(to_bottom,black_55%,transparent_96%)]">
+      <div className="hero-device relative z-0 mt-14 w-[min(1180px,94vw)] shrink-0 origin-top sm:mt-16 [mask-image:linear-gradient(to_bottom,black_55%,transparent_96%)]">
         <div className="hero-device-inner rounded-t-[30px] bg-[#0d0d0f] p-[12px] pb-0 shadow-[0_0_0_1.5px_#2c2c30,0_-30px_120px_-40px_rgba(255,106,61,0.35)]">
           <ScaledStage height={DEVICE_H}>
             <Desktop height={DEVICE_H} radius={18} notch={<Notch demo={demo} interactive={false} />} />
