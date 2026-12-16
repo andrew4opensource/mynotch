@@ -87,12 +87,20 @@ enum Converter {
     }
 
     static func writeImage(_ input: URL, as format: OutputFormat, to output: URL) throws {
-        guard let source = CGImageSourceCreateWithURL(input as CFURL, nil),
-              case let primary = CGImageSourceGetPrimaryImageIndex(source),
-              let image = CGImageSourceCreateImageAtIndex(source, primary, nil),
-              let destination = CGImageDestinationCreateWithURL(output as CFURL, imageType(format).identifier as CFString, 1, nil)
+        let image: CGImage
+        var properties: [CFString: Any] = [:]
+        if ImageTools.isSVG(input) {
+            image = try ImageTools.rasterizedSVG(input)
+        } else {
+            guard let source = CGImageSourceCreateWithURL(input as CFURL, nil),
+                  case let primary = CGImageSourceGetPrimaryImageIndex(source),
+                  let decoded = CGImageSourceCreateImageAtIndex(source, primary, nil)
+            else { throw ConversionError("This picture could not be read") }
+            image = decoded
+            properties = (CGImageSourceCopyPropertiesAtIndex(source, primary, nil) as? [CFString: Any]) ?? [:]
+        }
+        guard let destination = CGImageDestinationCreateWithURL(output as CFURL, imageType(format).identifier as CFString, 1, nil)
         else { throw ConversionError("This picture could not be read") }
-        var properties = (CGImageSourceCopyPropertiesAtIndex(source, primary, nil) as? [CFString: Any]) ?? [:]
         properties[kCGImageDestinationLossyCompressionQuality] = 0.92
         // JPEG has no transparency, and ImageIO would turn clear pixels black.
         if format == .jpg, hasAlpha(image) {
@@ -125,6 +133,7 @@ enum Converter {
     }
 
     private static func uprightImage(_ url: URL) throws -> CGImage {
+        if ImageTools.isSVG(url) { return try ImageTools.rasterizedSVG(url) }
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,

@@ -4,7 +4,7 @@ enum FileKind: String, CaseIterable {
     case image, audio, video, pdf
 
     private static let extensions: [FileKind: Set<String>] = [
-        .image: ["png", "jpg", "jpeg", "heic", "heif", "tif", "tiff", "gif", "webp", "bmp"],
+        .image: ["png", "jpg", "jpeg", "heic", "heif", "tif", "tiff", "gif", "webp", "bmp", "svg"],
         .audio: ["mp3", "wav", "m4a", "aac", "flac", "aif", "aiff", "caf", "ogg", "oga", "opus"],
         .video: ["mov", "mp4", "m4v", "webm"],
         .pdf: ["pdf"],
@@ -95,7 +95,9 @@ enum OutputFormat: String, CaseIterable, Identifiable {
     }
 
     static func offered(for kind: FileKind, inputs: [URL]) -> [OutputFormat] {
-        kind.formats.filter { format in !inputs.allSatisfy(format.matches) }
+        kind.formats.filter { format in
+            !inputs.allSatisfy(format.matches) && !(format == .compress && inputs.allSatisfy(ImageTools.isSVG))
+        }
     }
 
     func isAvailable(for inputs: [URL], hasFFmpeg: Bool, hasGhostscript: Bool = true) -> Bool {

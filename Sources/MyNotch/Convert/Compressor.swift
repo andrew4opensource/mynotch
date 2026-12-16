@@ -64,6 +64,7 @@ enum Compressor {
         progress: @escaping Converter.Progress
     ) async throws -> URL {
         let kind = FileKind(url: input)
+        if ImageTools.isSVG(input) { throw ConversionError("SVGs are already text, so there is nothing to compress") }
         let output = Converter.unusedURL(input.deletingPathExtension().lastPathComponent, outputExtension(for: input), in: folder)
         do {
             if kind == .pdf {

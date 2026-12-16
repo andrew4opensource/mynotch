@@ -142,6 +142,28 @@ final class ConversionStoreTests {
         #expect(store.notice == .done)
     }
 
+    @Test(arguments: [OutputFormat.png, .jpg, .pdf])
+    func convertsSVGs(format: OutputFormat) async throws {
+        let url = folder.appending(path: "logo.svg")
+        try """
+        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"><rect width="100" height="50" fill="red"/></svg>
+        """.write(to: url, atomically: true, encoding: .utf8)
+        let outputs = try await convert([url], to: format)
+        #expect(outputs.map(\.lastPathComponent) == ["logo.\(format.rawValue)"])
+        if format != .pdf {
+            let source = try #require(CGImageSourceCreateWithURL(outputs[0] as CFURL, nil))
+            let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            #expect(image.width == 2048 && image.height == 1024)
+        }
+    }
+
+    @Test func offersNoCompressionForSVGsOnly() {
+        let svg = URL(filePath: "/tmp/a.svg")
+        #expect(FileKind(url: svg) == .image)
+        #expect(!OutputFormat.offered(for: .image, inputs: [svg]).contains(.compress))
+        #expect(OutputFormat.offered(for: .image, inputs: [svg, URL(filePath: "/tmp/a.png")]).contains(.compress))
+    }
+
     @Test func combinesPicturesIntoOnePDFAndSplitsItAgain() async throws {
         let pdf = try await convert([makeImage("a.png"), makeImage("b.png")], to: .pdf)
         #expect(pdf.map(\.lastPathComponent) == ["Combined.pdf"])

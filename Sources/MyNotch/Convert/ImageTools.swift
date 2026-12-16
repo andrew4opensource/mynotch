@@ -1,3 +1,4 @@
+import AppKit
 import CoreImage
 import ImageIO
 import UniformTypeIdentifiers
@@ -29,5 +30,31 @@ enum ImageTools {
         else { throw ConversionError("The cutout could not be written") }
         CGImageDestinationAddImage(destination, cutout, nil)
         guard CGImageDestinationFinalize(destination) else { throw ConversionError("The cutout could not be written") }
+    }
+
+    static let svgLongestSide: CGFloat = 2048
+
+    static func isSVG(_ url: URL) -> Bool {
+        url.pathExtension.lowercased() == "svg"
+    }
+
+    // ImageIO cannot read SVG, but AppKit can draw it at any size without losing sharpness.
+    static func rasterizedSVG(_ url: URL) throws -> CGImage {
+        guard let image = NSImage(contentsOf: url), image.size.width > 0, image.size.height > 0 else {
+            throw ConversionError("This SVG could not be read")
+        }
+        let scale = svgLongestSide / max(image.size.width, image.size.height)
+        let width = max(1, Int((image.size.width * scale).rounded()))
+        let height = max(1, Int((image.size.height * scale).rounded()))
+        guard let context = CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { throw ConversionError("The picture is too large") }
+        let previous = NSGraphicsContext.current
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+        image.draw(in: NSRect(x: 0, y: 0, width: width, height: height))
+        NSGraphicsContext.current = previous
+        guard let result = context.makeImage() else { throw ConversionError("This SVG could not be read") }
+        return result
     }
 }
