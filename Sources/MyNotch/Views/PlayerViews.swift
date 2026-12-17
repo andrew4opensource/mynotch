@@ -31,7 +31,13 @@ struct PlayerWidget: View {
         HStack(spacing: 10) {
             Artwork(image: music.artwork, size: 52, cornerRadius: 8)
                 .overlay(alignment: .bottomTrailing) {
-                    if let bundleID = track.bundleID, InstalledAppIcon.image(bundleID: bundleID) != nil {
+                    if let siteIcon = music.siteIcon {
+                        Image(nsImage: siteIcon)
+                            .resizable()
+                            .frame(width: 18, height: 18)
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
+                            .offset(x: 4, y: 4)
+                    } else if let bundleID = track.bundleID, InstalledAppIcon.image(bundleID: bundleID) != nil {
                         ProductIcon(bundleID: bundleID, size: 18)
                             .offset(x: 4, y: 4)
                     }

@@ -6,6 +6,7 @@ import Observation
 final class MusicStore {
     private(set) var track: Track?
     private(set) var artwork: NSImage?
+    private(set) var siteIcon: NSImage?
     private(set) var lyrics: [LyricLine] = []
     private(set) var universalUnavailable = false
 
@@ -19,6 +20,8 @@ final class MusicStore {
     @ObservationIgnored private var universalArtwork: (identity: TrackIdentity, image: NSImage)?
     @ObservationIgnored private var scripted: (player: ScriptablePlayer, track: Track)?
     @ObservationIgnored private var scriptedArtwork: (identity: TrackIdentity, image: NSImage)?
+    @ObservationIgnored private var siteIconIdentity: TrackIdentity?
+    @ObservationIgnored private var siteIconTask: Task<Void, Never>?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var lyricsQuery: LyricsQuery?
     @ObservationIgnored private var lyricsTask: Task<Void, Never>?
@@ -76,6 +79,7 @@ final class MusicStore {
         switch message {
         case let .track(track):
             universalTrack = track
+            refreshSiteIcon()
         case let .artwork(identity, data):
             guard let image = NSImage(data: data) else { return }
             universalArtwork = (identity, image)
@@ -94,6 +98,21 @@ final class MusicStore {
             artwork = image
         }
         refreshLyrics()
+    }
+
+    private func refreshSiteIcon() {
+        let identity = universalTrack?.identity
+        guard identity != siteIconIdentity else { return }
+        siteIconIdentity = identity
+        siteIconTask?.cancel()
+        siteIcon = nil
+        guard let track = universalTrack, let bundleID = track.bundleID, BrowserPage.supports(bundleID) else { return }
+        siteIconTask = Task { [weak self] in
+            guard let page = await BrowserPage.activeURL(bundleID: bundleID, playing: track.title),
+                  let image = await SiteIcon.image(for: page),
+                  !Task.isCancelled, self?.siteIconIdentity == identity else { return }
+            self?.siteIcon = image
+        }
     }
 
     private func refreshLyrics() {
