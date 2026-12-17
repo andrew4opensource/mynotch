@@ -295,7 +295,7 @@ private final class FakeCamera: CameraSource {
     func requestAccess() async { access = .granted }
     func cameras() -> [CameraInfo] { [CameraInfo(id: "a", name: "A")] }
 
-    func start(cameraID: String?, failed: @escaping @MainActor () -> Void) {
+    func start(cameraID: String?, faceHandler: (@Sendable (FaceSample?) -> Void)?, failed: @escaping @MainActor () -> Void) {
         isRunning = true
         startedWith.append(cameraID)
     }
