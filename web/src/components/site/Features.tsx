@@ -43,7 +43,7 @@ const SMALL = [
   { Icon: ClipboardList, color: "#0a84ff", title: "Clipboard history", text: "Text, links and images you copied, for 7 days. Password manager copies are skipped." },
   { Icon: TextAlignCenter, color: "#bf5af2", title: "Teleprompter", text: "Your script scrolls right under the camera, and stays hidden from screen sharing by default." },
   { Icon: CircleDot, color: "#ff453a", title: "Screen recording", text: "Record the screen, one window or an area, with your camera in a bubble." },
-  { Icon: Webcam, color: "#64d2ff", title: "Mirror", text: "A quick look at your camera before a call. It stops the moment the notch closes." },
+  { Icon: Webcam, color: "#64d2ff", title: "Mirror", text: "A quick look at your camera before a call. It keeps your face centered while you look at the screen, and stops the moment the notch closes." },
   { Icon: Bookmark, color: "#30d158", title: "Bookmarks", text: "Apps, folders and links, one click away." },
   { Icon: StickyNote, color: "#ffd60a", title: "Notes", text: "One scratchpad, saved on your Mac as you type." },
   { Icon: Gamepad2, color: "#ff6a3d", title: "Games", text: "Nine small games for the wait while a build runs." },
@@ -57,7 +57,7 @@ export function Features() {
           A lot fits in a notch.
         </h2>
         <p className="mx-auto mt-4 max-w-[620px] text-[19px] leading-snug text-white/60">
-          More than a dozen tools, one hover away. Each one stays out of the way until you need it.
+          More than a dozen tools, one hover away. Each one stays out of the way until you need it, and you choose which tabs and games show up.
         </p>
       </Reveal>
 
@@ -94,7 +94,7 @@ export function Features() {
           <Eyebrow color="#ff6a6a">Music</Eyebrow>
           <h3 className="mt-2 text-[26px] leading-tight font-semibold tracking-display">Lyrics, right where you look.</h3>
           <p className="mt-3 text-[16px] leading-snug text-white/60">
-            What&apos;s playing in any app, browsers included, with synced lyrics and a wave that moves with the sound.
+            What&apos;s playing in any app, browsers included (you see the site&apos;s logo, not the browser&apos;s), with synced lyrics and a wave that moves with the sound.
           </p>
           <div className="mt-auto pt-8">
             <div className="mx-auto w-full max-w-[280px] rounded-b-[22px] bg-black px-4 pt-3 pb-4 ring-1 ring-white/[0.08]">
