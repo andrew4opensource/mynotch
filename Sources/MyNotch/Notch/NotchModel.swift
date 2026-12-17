@@ -48,8 +48,12 @@ final class NotchModel {
     var isOpen: Bool { interaction.isOpen }
 
     var tab: NotchTab {
-        get { interaction.tab }
+        get {
+            let tabs = settings.visibleTabs
+            return tabs.contains(interaction.tab) ? interaction.tab : (tabs.first ?? .home)
+        }
         set {
+            guard settings.isShown(newValue) else { return }
             interaction.tab = newValue
             onTabChange()
         }

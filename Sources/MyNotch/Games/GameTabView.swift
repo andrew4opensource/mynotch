@@ -1,12 +1,13 @@
 import SwiftUI
 
 struct GameTabView: View {
+    let games: [GameID]
     let holdOpen: (Bool) -> Void
     @State private var selected: GameID?
 
     var body: some View {
         Group {
-            if let selected {
+            if let selected, games.contains(selected) {
                 playing(selected)
             } else {
                 picker
@@ -21,7 +22,7 @@ struct GameTabView: View {
 
     private var picker: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 10) {
-            ForEach(GameID.allCases) { game in
+            ForEach(games) { game in
                 Button { selected = game } label: {
                     HStack(spacing: 10) {
                         Image(systemName: game.symbol)
