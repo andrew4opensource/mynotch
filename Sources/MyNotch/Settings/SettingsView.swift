@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     private enum Page: String, CaseIterable, Identifiable {
-        case general, style, player, calendar, bookmarks, notes, timer, mirror, tray, clipboard, teleprompter, voice, record, agents, shortcuts
+        case general, style, features, player, calendar, bookmarks, notes, timer, mirror, tray, clipboard, teleprompter, voice, record, agents, shortcuts
 
         var id: String { rawValue }
 
@@ -11,6 +11,7 @@ struct SettingsView: View {
             switch self {
             case .general: "gearshape"
             case .style: "paintbrush"
+            case .features: "slider.horizontal.3"
             case .player: "play.circle"
             case .calendar: "calendar"
             case .bookmarks: "bookmark"
@@ -47,6 +48,7 @@ struct SettingsView: View {
                 switch page {
                 case .general: general
                 case .style: style
+                case .features: FeaturesSettingsView(settings: settings)
                 case .player: PlayerSettingsView(settings: settings)
                 case .calendar: CalendarSettingsView(settings: settings, store: calendar)
                 case .bookmarks: BookmarkSettingsView(store: widgets.bookmarks)

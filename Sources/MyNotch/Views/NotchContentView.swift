@@ -1,7 +1,18 @@
 import SwiftUI
 
-enum HomeWidget: CaseIterable {
+enum HomeWidget: String, CaseIterable {
     case player, calendar, bookmarks, notes, timer, mirror
+
+    var title: String {
+        switch self {
+        case .player: "Music"
+        case .calendar: "Calendar"
+        case .bookmarks: "Bookmarks"
+        case .notes: "Notes"
+        case .timer: "Timer"
+        case .mirror: "Mirror"
+        }
+    }
 
     var share: CGFloat {
         switch self {
@@ -52,19 +63,20 @@ struct NotchContentView: View {
         case .record:
             RecordTabView(model: model)
         case .game:
-            GameTabView(holdOpen: { model.holdOpen(.game, $0) })
+            GameTabView(games: model.settings.shownGames, holdOpen: { model.holdOpen(.game, $0) })
         }
     }
 
     private var home: some View {
-        GeometryReader { proxy in
-            let total = HomeWidget.allCases.reduce(0) { $0 + $1.share }
+        let widgets = model.settings.shownWidgets
+        return GeometryReader { proxy in
+            let total = widgets.reduce(0) { $0 + $1.share }
             HStack(spacing: 0) {
-                ForEach(HomeWidget.allCases, id: \.self) { item in
+                ForEach(widgets, id: \.self) { item in
                     widget(item)
                         .frame(width: proxy.size.width * item.share / total)
                         .overlay(alignment: .leading) {
-                            if item != HomeWidget.allCases.first {
+                            if item != widgets.first {
                                 Rectangle()
                                     .fill(.separator)
                                     .frame(width: 1)

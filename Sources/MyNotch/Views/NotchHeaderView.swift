@@ -5,7 +5,7 @@ struct NotchHeaderView: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            ForEach(NotchTab.allCases) { tab in
+            ForEach(model.settings.visibleTabs) { tab in
                 Button {
                     model.tab = tab
                 } label: {

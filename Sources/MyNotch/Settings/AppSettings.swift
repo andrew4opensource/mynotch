@@ -38,6 +38,9 @@ final class AppSettings {
         static let voiceAutoCopy = "voiceAutoCopy"
         static let recordEngine = "recordTranscriptionEngine"
         static let recordAutoTranscribe = "recordAutoTranscribe"
+        static let disabledHomeWidgets = "disabledHomeWidgets"
+        static let disabledTabs = "disabledNotchTabs"
+        static let disabledGames = "disabledGames"
     }
 
     static let hoverDelayRange: ClosedRange<Double> = 0...1
@@ -223,6 +226,67 @@ final class AppSettings {
         didSet { defaults.set(voiceAutoCopy, forKey: Key.voiceAutoCopy) }
     }
 
+    private(set) var disabledHomeWidgets: Set<HomeWidget> {
+        didSet { defaults.set(disabledHomeWidgets.map(\.rawValue).sorted(), forKey: Key.disabledHomeWidgets) }
+    }
+
+    private(set) var disabledTabs: Set<NotchTab> {
+        didSet { defaults.set(disabledTabs.map(\.rawValue).sorted(), forKey: Key.disabledTabs) }
+    }
+
+    private(set) var disabledGames: Set<GameID> {
+        didSet { defaults.set(disabledGames.map(\.rawValue).sorted(), forKey: Key.disabledGames) }
+    }
+
+    var visibleTabs: [NotchTab] {
+        Self.visibleTabs(disabledHomeWidgets: disabledHomeWidgets, disabledTabs: disabledTabs, disabledGames: disabledGames)
+    }
+
+    var shownWidgets: [HomeWidget] { HomeWidget.allCases.filter { isShown($0) } }
+    var shownGames: [GameID] { GameID.allCases.filter { isShown($0) } }
+
+    func isShown(_ widget: HomeWidget) -> Bool { !disabledHomeWidgets.contains(widget) }
+    func isShown(_ tab: NotchTab) -> Bool { visibleTabs.contains(tab) }
+    func isShown(_ game: GameID) -> Bool { !disabledGames.contains(game) }
+
+    func setShown(_ widget: HomeWidget, _ shown: Bool) {
+        let proposed = Self.toggled(widget, shown: shown, in: disabledHomeWidgets)
+        guard !Self.visibleTabs(disabledHomeWidgets: proposed, disabledTabs: disabledTabs, disabledGames: disabledGames).isEmpty else { return }
+        disabledHomeWidgets = proposed
+    }
+
+    func setShown(_ tab: NotchTab, _ shown: Bool) {
+        let proposed = Self.toggled(tab, shown: shown, in: disabledTabs)
+        guard !Self.visibleTabs(disabledHomeWidgets: disabledHomeWidgets, disabledTabs: proposed, disabledGames: disabledGames).isEmpty else { return }
+        disabledTabs = proposed
+    }
+
+    func setShown(_ game: GameID, _ shown: Bool) {
+        let proposed = Self.toggled(game, shown: shown, in: disabledGames)
+        guard !Self.visibleTabs(disabledHomeWidgets: disabledHomeWidgets, disabledTabs: disabledTabs, disabledGames: proposed).isEmpty else { return }
+        disabledGames = proposed
+    }
+
+    static func visibleTabs(disabledHomeWidgets: Set<HomeWidget>, disabledTabs: Set<NotchTab>, disabledGames: Set<GameID>) -> [NotchTab] {
+        NotchTab.allCases.filter { tab in
+            switch tab {
+            case .home: HomeWidget.allCases.contains { !disabledHomeWidgets.contains($0) }
+            case .game: GameID.allCases.contains { !disabledGames.contains($0) }
+            default: !disabledTabs.contains(tab)
+            }
+        }
+    }
+
+    private static func toggled<T: Hashable>(_ item: T, shown: Bool, in set: Set<T>) -> Set<T> {
+        var set = set
+        if shown { set.remove(item) } else { set.insert(item) }
+        return set
+    }
+
+    private static func storedSet<T: RawRepresentable>(_ defaults: UserDefaults, _ key: String) -> Set<T> where T.RawValue == String {
+        Set((defaults.stringArray(forKey: key) ?? []).compactMap(T.init(rawValue:)))
+    }
+
     var timerPlan: TimerPlan {
         TimerPlan(
             focus: TimeInterval(focusMinutes * 60),
@@ -302,6 +366,9 @@ final class AppSettings {
         audioWave = defaults.bool(forKey: Key.audioWave)
         hiddenCalendarIDs = Set(defaults.stringArray(forKey: Key.hiddenCalendars) ?? [])
         meetingNotice = defaults.bool(forKey: Key.meetingNotice)
+        disabledHomeWidgets = Self.storedSet(defaults, Key.disabledHomeWidgets)
+        disabledTabs = Self.storedSet(defaults, Key.disabledTabs)
+        disabledGames = Self.storedSet(defaults, Key.disabledGames)
     }
 
     func refreshHookStatus() {
@@ -323,7 +390,7 @@ final class AppSettings {
     }
 
     var interactionConfiguration: NotchInteraction.Configuration {
-        .init(openOnHover: openOnHover, hoverDelay: hoverDelay, openTrayOnDrag: openTrayOnDrag)
+        .init(openOnHover: openOnHover, hoverDelay: hoverDelay, openTrayOnDrag: openTrayOnDrag && isShown(.tray))
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {
