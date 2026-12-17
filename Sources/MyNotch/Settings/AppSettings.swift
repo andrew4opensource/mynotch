@@ -33,6 +33,7 @@ final class AppSettings {
         static let notesTextSize = "notesTextSize"
         static let mirrorShape = "mirrorShape"
         static let mirrorCamera = "mirrorCameraID"
+        static let mirrorAutoCenter = "mirrorAutoCenterEnabled"
         static let voiceLanguage = "voiceLanguage"
         static let voiceAutoCopy = "voiceAutoCopy"
         static let recordEngine = "recordTranscriptionEngine"
@@ -199,6 +200,13 @@ final class AppSettings {
         }
     }
 
+    var mirrorAutoCenter: Bool {
+        didSet {
+            defaults.set(mirrorAutoCenter, forKey: Key.mirrorAutoCenter)
+            onMirrorSettingsChange()
+        }
+    }
+
     var voiceLanguage: VoiceLanguage {
         didSet { defaults.set(voiceLanguage.rawValue, forKey: Key.voiceLanguage) }
     }
@@ -273,6 +281,7 @@ final class AppSettings {
         notesTextSize = defaults.string(forKey: Key.notesTextSize).flatMap(NotesTextSize.init) ?? .small
         mirrorShape = defaults.string(forKey: Key.mirrorShape).flatMap(MirrorShape.init) ?? .rectangle
         mirrorCameraID = defaults.string(forKey: Key.mirrorCamera)
+        mirrorAutoCenter = defaults.object(forKey: Key.mirrorAutoCenter) as? Bool ?? true
         voiceLanguage = defaults.string(forKey: Key.voiceLanguage).flatMap(VoiceLanguage.init) ?? .indonesian
         voiceAutoCopy = defaults.bool(forKey: Key.voiceAutoCopy)
         recordTranscriptionEngine = defaults.string(forKey: Key.recordEngine).flatMap(TranscriptionEngine.init) ?? .apple

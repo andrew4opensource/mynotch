@@ -17,7 +17,7 @@ protocol CameraSource: AnyObject {
     var captureSession: AVCaptureSession { get }
     func requestAccess() async
     func cameras() -> [CameraInfo]
-    func start(cameraID: String?, failed: @escaping @MainActor () -> Void)
+    func start(cameraID: String?, faceHandler: (@Sendable (FaceSample?) -> Void)?, failed: @escaping @MainActor () -> Void)
     func stop()
 }
 
@@ -28,11 +28,14 @@ final class MirrorController {
     private(set) var cameras: [CameraInfo] = []
     private(set) var isRunning = false
     private(set) var hasFailed = false
+    private(set) var framing = FaceFraming.neutral
 
     @ObservationIgnored private let source: CameraSource
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private var viewers: Set<UUID> = []
     @ObservationIgnored private var observers: [(NotificationCenter, NSObjectProtocol)] = []
+    @ObservationIgnored private var missedFaceFrames = 0
+    private static let faceLossFrames = 10
 
     init(settings: AppSettings, source: CameraSource = AVCameraSource()) {
         self.settings = settings
@@ -80,7 +83,15 @@ final class MirrorController {
         guard access == .granted, !viewers.isEmpty else { return }
         hasFailed = false
         isRunning = true
-        source.start(cameraID: settings.mirrorCameraID) { [weak self] in
+        let faceHandler: (@Sendable (FaceSample?) -> Void)?
+        if settings.mirrorAutoCenter {
+            faceHandler = { [weak self] sample in
+                Task { @MainActor in self?.faceObserved(sample) }
+            }
+        } else {
+            faceHandler = nil
+        }
+        source.start(cameraID: settings.mirrorCameraID, faceHandler: faceHandler) { [weak self] in
             self?.isRunning = false
             self?.hasFailed = true
         }
@@ -89,6 +100,7 @@ final class MirrorController {
     func stopCamera() {
         guard isRunning else { return }
         isRunning = false
+        resetFraming()
         source.stop()
     }
 
@@ -96,6 +108,21 @@ final class MirrorController {
         guard isRunning else { return }
         stopCamera()
         startCamera()
+    }
+
+    private func faceObserved(_ sample: FaceSample?) {
+        guard let sample else {
+            missedFaceFrames += 1
+            if missedFaceFrames >= Self.faceLossFrames { resetFraming() }
+            return
+        }
+        missedFaceFrames = 0
+        framing = FaceFraming(center: sample.center, zoom: FaceFraming.trackingZoom, frameAspect: sample.frameAspect)
+    }
+
+    private func resetFraming() {
+        missedFaceFrames = 0
+        if framing != .neutral { framing = .neutral }
     }
 
     private func observeStop(_ name: Notification.Name, in center: NotificationCenter) -> NSObjectProtocol {
@@ -109,8 +136,10 @@ final class MirrorController {
 private final class CaptureWorker: @unchecked Sendable {
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "mynotch.mirror")
+    private let faceOutput = AVCaptureVideoDataOutput()
+    private var faceDetector: FaceDetector?
 
-    func start(cameraID: String?, failed: @escaping @Sendable () -> Void) {
+    func start(cameraID: String?, faceHandler: (@Sendable (FaceSample?) -> Void)?, failed: @escaping @Sendable () -> Void) {
         queue.async { [self] in
             guard let device = cameraID.flatMap(AVCaptureDevice.init(uniqueID:))
                 ?? AVCaptureDevice.default(for: .video),
@@ -131,7 +160,30 @@ private final class CaptureWorker: @unchecked Sendable {
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = true
             }
+            updateFaceOutput(faceHandler)
             session.startRunning()
+        }
+    }
+
+    private func updateFaceOutput(_ handler: (@Sendable (FaceSample?) -> Void)?) {
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        guard let handler else {
+            faceOutput.setSampleBufferDelegate(nil, queue: nil)
+            faceDetector = nil
+            if session.outputs.contains(faceOutput) { session.removeOutput(faceOutput) }
+            return
+        }
+        let detector = FaceDetector(onResult: handler)
+        faceDetector = detector
+        faceOutput.alwaysDiscardsLateVideoFrames = true
+        faceOutput.setSampleBufferDelegate(detector, queue: detector.queue)
+        if !session.outputs.contains(faceOutput), session.canAddOutput(faceOutput) {
+            session.addOutput(faceOutput)
+        }
+        if let connection = faceOutput.connection(with: .video), connection.isVideoMirroringSupported {
+            connection.automaticallyAdjustsVideoMirroring = false
+            connection.isVideoMirrored = false
         }
     }
 
@@ -172,8 +224,8 @@ final class AVCameraSource: CameraSource {
         .devices.map { CameraInfo(id: $0.uniqueID, name: $0.localizedName) }
     }
 
-    func start(cameraID: String?, failed: @escaping @MainActor () -> Void) {
-        worker.start(cameraID: cameraID) {
+    func start(cameraID: String?, faceHandler: (@Sendable (FaceSample?) -> Void)?, failed: @escaping @MainActor () -> Void) {
+        worker.start(cameraID: cameraID, faceHandler: faceHandler) {
             Task { @MainActor in failed() }
         }
     }

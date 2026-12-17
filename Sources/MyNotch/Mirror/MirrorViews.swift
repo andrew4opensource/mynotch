@@ -30,7 +30,7 @@ struct MirrorWidget: View {
         GeometryReader { proxy in
             let size = previewSize(in: proxy.size)
             let radius = shape.cornerRadius(for: size)
-            tile(radius: radius)
+            tile(radius: radius, size: size)
                 .frame(width: size.width, height: size.height)
                 .background(.white.opacity(0.07))
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
@@ -47,10 +47,14 @@ struct MirrorWidget: View {
         return CGSize(width: side, height: side)
     }
 
-    @ViewBuilder private func tile(radius: CGFloat) -> some View {
+    @ViewBuilder private func tile(radius: CGFloat, size: CGSize) -> some View {
         if mirror.isRunning {
+            let framed = mirror.framing.transform(for: size)
             Button { mirror.stopCamera() } label: {
                 CameraPreview(session: mirror.captureSession, cornerRadius: radius)
+                    .scaleEffect(framed.scale)
+                    .offset(framed.offset)
+                    .animation(.spring(response: 0.6, dampingFraction: 0.9), value: mirror.framing)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -130,6 +134,7 @@ struct MirrorSettingsView: View {
                     Text(shape.rawValue.capitalized).tag(shape)
                 }
             }
+            Toggle("Auto-center on face", isOn: $settings.mirrorAutoCenter)
             Picker("Camera", selection: $settings.mirrorCameraID) {
                 Text("Automatic").tag(String?.none)
                 ForEach(mirror.cameras) { camera in
