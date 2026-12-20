@@ -2,7 +2,7 @@ name: MyNotch
 options:
   bundleIdPrefix: com.andrew4coding
   deploymentTarget:
-    macOS: "26.0"
+    macOS: "15.0"
   createIntermediateGroups: true
 settings:
   base:

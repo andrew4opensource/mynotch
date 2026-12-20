@@ -5,7 +5,7 @@ struct ClipboardSettingsView: View {
     let settings: AppSettings
     let store: ClipboardStore
 
-    @State private var access: NSPasteboard.AccessBehavior = .default
+    @State private var access: ClipboardAccess = .allowed
     @State private var isConfirmingClear = false
 
     var body: some View {
@@ -32,7 +32,7 @@ struct ClipboardSettingsView: View {
         }
         .task {
             while !Task.isCancelled {
-                access = store.accessBehavior
+                access = store.accessStatus
                 try? await Task.sleep(for: .seconds(2))
             }
         }
@@ -59,9 +59,9 @@ struct ClipboardSettingsView: View {
 
     @ViewBuilder private var status: some View {
         switch access {
-        case .alwaysDeny:
+        case .denied:
             Label("Denied in System Settings", systemImage: "xmark.circle.fill").foregroundStyle(.red)
-        case .ask:
+        case .asks:
             Label("macOS asks each time", systemImage: "questionmark.circle").foregroundStyle(.orange)
         default:
             Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green)

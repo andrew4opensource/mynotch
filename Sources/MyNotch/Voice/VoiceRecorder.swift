@@ -190,6 +190,16 @@ final class AVVoiceRecorder: VoiceRecording {
         language: VoiceLanguage,
         preview: @escaping @MainActor (String) -> Void
     ) async -> String {
+        guard #available(macOS 26, *) else { return "" }
+        return await dictateWithSpeechAnalyzer(chunks, language: language, preview: preview)
+    }
+
+    @available(macOS 26, *)
+    private nonisolated static func dictateWithSpeechAnalyzer(
+        _ chunks: AsyncStream<AudioChunk>,
+        language: VoiceLanguage,
+        preview: @escaping @MainActor (String) -> Void
+    ) async -> String {
         do {
             let transcriber = try await AppleDictation.transcriber(for: language, preset: .progressiveLongDictation)
             guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber]) else { return "" }

@@ -7,6 +7,12 @@ protocol TimedTranscribing: Sendable {
 
 struct AppleTimedTranscriber: TimedTranscribing {
     func segments(for audio: URL, language: VoiceLanguage) async throws -> [TranscriptSegment] {
+        guard #available(macOS 26, *) else { throw AppleDictation.RequiresNewerMac() }
+        return try await segmentsWithSpeechAnalyzer(for: audio, language: language)
+    }
+
+    @available(macOS 26, *)
+    private func segmentsWithSpeechAnalyzer(for audio: URL, language: VoiceLanguage) async throws -> [TranscriptSegment] {
         let transcriber = try await AppleDictation.transcriber(for: language, preset: .timeIndexedLongDictation)
         let analyzer = SpeechAnalyzer(modules: [transcriber])
         let collector = Task {
@@ -31,6 +37,7 @@ struct AppleTimedTranscriber: TimedTranscribing {
 extension AppleTimedTranscriber {
     private static let phraseLength = 60
 
+    @available(macOS 26, *)
     static func segments(from text: AttributedString, fallback: CMTimeRange) -> [TranscriptSegment] {
         var segments: [TranscriptSegment] = []
         var phrase = ""

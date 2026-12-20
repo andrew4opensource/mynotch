@@ -2,6 +2,10 @@ import AppKit
 import CryptoKit
 import Observation
 
+enum ClipboardAccess {
+    case allowed, asks, denied
+}
+
 @MainActor
 @Observable
 final class ClipboardStore {
@@ -39,7 +43,14 @@ final class ClipboardStore {
         load()
     }
 
-    var accessBehavior: NSPasteboard.AccessBehavior { pasteboard.accessBehavior }
+    var accessStatus: ClipboardAccess {
+        guard #available(macOS 15.4, *) else { return .allowed }
+        switch pasteboard.accessBehavior {
+        case .alwaysDeny: return .denied
+        case .ask: return .asks
+        default: return .allowed
+        }
+    }
 
     func start() {
         activationObserver = NSWorkspace.shared.notificationCenter.addObserver(

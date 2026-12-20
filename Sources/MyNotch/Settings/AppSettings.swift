@@ -348,7 +348,7 @@ final class AppSettings {
         mirrorAutoCenter = defaults.object(forKey: Key.mirrorAutoCenter) as? Bool ?? true
         voiceLanguage = defaults.string(forKey: Key.voiceLanguage).flatMap(VoiceLanguage.init) ?? .indonesian
         voiceAutoCopy = defaults.bool(forKey: Key.voiceAutoCopy)
-        recordTranscriptionEngine = defaults.string(forKey: Key.recordEngine).flatMap(TranscriptionEngine.init) ?? .apple
+        recordTranscriptionEngine = defaults.string(forKey: Key.recordEngine).flatMap(TranscriptionEngine.init) ?? (AppleSpeech.isAvailable ? .apple : .whisper)
         autoTranscribeRecordings = defaults.object(forKey: Key.recordAutoTranscribe) as? Bool ?? true
         hideTeleprompterFromCapture = defaults.bool(forKey: Key.hideTeleprompter)
         openTrayOnDrag = defaults.bool(forKey: Key.openTrayOnDrag)

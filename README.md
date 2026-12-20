@@ -2,7 +2,7 @@
 
 # mynotch
 
-A notch app for macOS 26 or later. See [SPEC.md](SPEC.md) for the plan.
+A notch app for macOS 15 or later. See [SPEC.md](SPEC.md) for the plan.
 
 ## Build
 
