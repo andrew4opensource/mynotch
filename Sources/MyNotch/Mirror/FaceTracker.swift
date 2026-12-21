@@ -56,7 +56,7 @@ final class FaceDetector: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
             onResult(nil)
             return
         }
-        let center = CGPoint(x: 1 - box.midX, y: 1 - box.midY)
+        let center = CGPoint(x: box.midX, y: 1 - box.midY)
         onResult(FaceSample(center: center, frameAspect: aspect))
     }
 }
