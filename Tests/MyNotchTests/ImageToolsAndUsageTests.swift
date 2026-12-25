@@ -73,34 +73,63 @@ final class ImageToolsTests {
 }
 
 @MainActor
-struct ClaudeUsageTests {
+struct UsageTests {
     private let report = """
     You are currently using your subscription to power your Claude Code usage
 
     Current session: 4% used · resets Dec 7 at 10:49pm (Asia/Jakarta)
     Current week (all models): 83% used · resets Dec 10 at 5:59pm (Asia/Jakarta)
     Current week (Opus): 12.5% used
+    Current week (Sonnet): 9% used · day 2 of 7 · resets Dec 31 at 6pm (Asia/Jakarta)
+    Current week (Haiku): 3% used · day 2 of 7
 
       17%  Run fewer sessions at once · up to 10 at once
     """
 
     @Test func readsEveryLimitFromTheReport() {
-        #expect(UsageWindow.parse(report) == [
+        #expect(UsageWindow.parseClaude(report) == [
             UsageWindow(title: "Session", percentUsed: 4, resets: "Dec 7 at 10:49pm"),
             UsageWindow(title: "Week", percentUsed: 83, resets: "Dec 10 at 5:59pm"),
             UsageWindow(title: "Week (Opus)", percentUsed: 12.5, resets: nil),
+            UsageWindow(title: "Week (Sonnet)", percentUsed: 9, resets: "Dec 31 at 6pm"),
+            UsageWindow(title: "Week (Haiku)", percentUsed: 3, resets: nil),
+        ])
+    }
+
+    @Test func readsAntigravityLimitsAsUsedRatherThanRemaining() {
+        let report = "Gemini Models\tWeekly Limit Remaining\t99%\t2027-01-01T14:01:43Z\n"
+            + "Claude and GPT models\tFive Hour Limit Remaining\t0%\t\nUnexpected line\n"
+        #expect(UsageWindow.parseAntigravity(report) { "\(Int($0.timeIntervalSince1970))" } == [
+            UsageWindow(title: "Gemini · Week", percentUsed: 1, resets: "1798812103"),
+            UsageWindow(title: "Claude and GPT · 5 hours", percentUsed: 100, resets: nil),
+        ])
+    }
+
+    @Test func readsCodexLimits() throws {
+        let line = Data(#"""
+        {"id":2,"result":{"rateLimits":{"primary":{"usedPercent":2}},"rateLimitsByLimitId":{\#
+        "a":{"limitName":"Spark","primary":{"usedPercent":7,"windowDurationMins":43200}},\#
+        "codex":{"limitName":null,"primary":{"usedPercent":2,"windowDurationMins":300,"resetsAt":100},"secondary":{"usedPercent":40,"windowDurationMins":10080}}}}}
+        """#.utf8)
+        #expect(CodexReply.isAnswer(line))
+        #expect(!CodexReply.isAnswer(Data(#"{"id":1,"result":{}}"#.utf8)))
+        let reply = try JSONDecoder().decode(CodexReply.self, from: line)
+        #expect(UsageWindow.parseCodex(reply) { "\(Int($0.timeIntervalSince1970))" } == [
+            UsageWindow(title: "5 hours", percentUsed: 2, resets: "100"),
+            UsageWindow(title: "Week", percentUsed: 40, resets: nil),
+            UsageWindow(title: "Spark · Month", percentUsed: 7, resets: nil),
         ])
     }
 
     @Test func asksAgainOnlyWhenStaleAndExplainsAnEmptyReport() async {
-        let usage = ClaudeUsageStore { "Nothing here" }
+        let usage = UsageStore(.claudeCode) { [] }
         await usage.refreshIfStale()
         let first = usage.updatedAt
         await usage.refreshIfStale()
         #expect(usage.updatedAt == first)
         #expect(usage.windows.isEmpty)
         #expect(usage.problem != nil)
-        await usage.refreshIfStale(now: .now + ClaudeUsageStore.staleAfter + 1)
+        await usage.refreshIfStale(now: .now + UsageStore.staleAfter + 1)
         #expect(usage.updatedAt != first)
     }
 }

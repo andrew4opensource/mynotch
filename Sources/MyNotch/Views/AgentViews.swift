@@ -29,7 +29,7 @@ extension AgentState {
 
 struct AgentsTabView: View {
     let store: AgentStore
-    let usage: ClaudeUsageStore
+    let usage: [UsageStore]
     let open: (AgentSession) -> Void
 
     var body: some View {
@@ -38,7 +38,7 @@ struct AgentsTabView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             Divider()
                 .padding(.vertical, 14)
-            ClaudeUsageView(usage: usage)
+            AgentUsageView(stores: usage)
                 .frame(width: 240)
         }
     }
@@ -46,9 +46,13 @@ struct AgentsTabView: View {
     @ViewBuilder private var sessions: some View {
         if store.sessions.isEmpty {
             VStack(spacing: 8) {
-                AgentIcon(agent: ClaudeCodeAdapter.agent, size: 34)
+                HStack(spacing: 8) {
+                    ForEach(AgentIntegration.allCases) { integration in
+                        AgentIcon(agent: integration.name, size: 26)
+                    }
+                }
                 Text("No active agent sessions")
-                Text("Install the Claude Code hooks in Settings \(Image(systemName: "arrow.right")) Agents")
+                Text("Connect your agents in Settings \(Image(systemName: "arrow.right")) Agents")
                     .font(.system(size: 11))
             }
             .font(.system(size: 12))
@@ -104,14 +108,54 @@ struct AgentsTabView: View {
     }
 }
 
-private struct ClaudeUsageView: View {
-    let usage: ClaudeUsageStore
+private struct AgentUsageView: View {
+    let stores: [UsageStore]
+    @AppStorage("usageAgent") private var selected = AgentIntegration.claudeCode
+    @State private var available: [UsageStore] = []
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
+        Group {
+            if let usage = available.first(where: { $0.integration == selected }) ?? available.first {
+                UsageMetersView(usage: usage, choices: available.map(\.integration)) { selected = $0 }
+                    .id(usage.integration)
+            } else {
+                Text("Plan usage appears here once Claude Code, Codex or Antigravity's command line tool is installed.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxHeight: .infinity)
+        .onAppear { available = stores.filter { UsageCLI.path($0.integration) != nil } }
+    }
+}
+
+private struct UsageMetersView: View {
+    let usage: UsageStore
+    let choices: [AgentIntegration]
+    let choose: (AgentIntegration) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 6) {
-                AgentIcon(agent: ClaudeCodeAdapter.agent, size: 14)
-                Text("Plan usage")
+                if choices.count > 1 {
+                    ForEach(choices) { choice in
+                        Button { choose(choice) } label: {
+                            AgentIcon(agent: choice.name, size: 16)
+                                .padding(3)
+                                .background(.white.opacity(choice == usage.integration ? 0.2 : 0), in: RoundedRectangle(cornerRadius: 6))
+                                .opacity(choice == usage.integration ? 1 : 0.5)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .help("\(choice.name) usage")
+                        .accessibilityLabel("\(choice.name) usage")
+                        .accessibilityAddTraits(choice == usage.integration ? .isSelected : [])
+                    }
+                } else {
+                    AgentIcon(agent: usage.integration.name, size: 14)
+                }
+                Text(usage.integration.name)
                     .font(.system(size: 12, weight: .semibold))
                 Spacer()
                 if usage.isLoading {
@@ -131,7 +175,7 @@ private struct ClaudeUsageView: View {
                     .accessibilityLabel("Check usage again")
                 }
             }
-            ForEach(usage.windows.prefix(3)) { window in
+            ForEach(usage.windows.prefix(4)) { window in
                 meter(window)
             }
             if let problem = usage.problem {
@@ -141,7 +185,8 @@ private struct ClaudeUsageView: View {
                     .lineLimit(3)
             }
         }
-        .frame(maxHeight: .infinity)
+        .padding(.top, 8)
+        .frame(maxHeight: .infinity, alignment: .top)
         .task {
             while !Task.isCancelled {
                 await usage.refreshIfStale()

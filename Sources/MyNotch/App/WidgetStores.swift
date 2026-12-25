@@ -7,7 +7,7 @@ struct WidgetStores {
     let notes: NotesStore
     let mirror: MirrorController
     let bookmarks: BookmarkStore
-    let usage: ClaudeUsageStore
+    let usage: [UsageStore]
     let voice: VoiceStore
     let record: RecordStore
     let transcripts: TranscriptStore
@@ -26,7 +26,7 @@ struct WidgetStores {
         notes = NotesStore(defaults: defaults)
         mirror = MirrorController(settings: settings)
         bookmarks = BookmarkStore(defaults: defaults)
-        usage = ClaudeUsageStore()
+        usage = UsageStore.supported.map { UsageStore($0) }
         let whisper = WhisperEngine()
         self.whisper = whisper
         voice = VoiceStore(settings: settings, directory: voiceDirectory, whisper: whisper, pasteboard: pasteboard)

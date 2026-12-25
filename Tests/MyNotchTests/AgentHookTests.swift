@@ -16,12 +16,12 @@ struct AgentHookTests {
     "tool_name":"Bash","tool_input":{"command":"ls"}}
     """
 
-    private func startHook(_ body: String) throws -> (Process, Pipe) {
+    private func startHook(_ body: String, for integration: AgentIntegration = .claudeCode) throws -> (Process, Pipe) {
         let process = Process()
         let input = Pipe()
         let output = Pipe()
         process.executableURL = URL(filePath: "/bin/sh")
-        process.arguments = ["-c", HookInstaller.command(maxTime: 20)]
+        process.arguments = ["-c", HookInstaller.command(integration, maxTime: 20)]
         process.environment = ["HOME": home.path(percentEncoded: false), "PATH": "/usr/bin:/bin"]
         process.standardInput = input
         process.standardOutput = output
@@ -97,6 +97,18 @@ struct AgentHookTests {
             pkill.waitUntilExit()
             hook.0.terminate()
             try await wait { store.currentApproval == nil }
+        }
+    }
+
+    @Test func codexCardThatTimesOutLeavesTheSessionWaiting() async throws {
+        try await withService { store in
+            let hook = try startHook(permissionRequest, for: .codex)
+            try await wait { store.currentApproval != nil }
+            #expect(store.currentApproval?.key.agent == "Codex")
+            let pkill = try Process.run(URL(filePath: "/usr/bin/pkill"), arguments: ["-P", "\(hook.0.processIdentifier)", "curl"])
+            pkill.waitUntilExit()
+            try await wait { store.currentApproval == nil }
+            #expect(store.sessions.first?.state == .waiting)
         }
     }
 

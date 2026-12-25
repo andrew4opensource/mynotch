@@ -112,13 +112,25 @@ Paste or type a link in the Convert area, drop one on the Convert column, or cli
 - If downloads start failing, update yt-dlp: `brew upgrade yt-dlp`.
 - Only save content you have the right to save. Many sites, YouTube included, forbid downloading in their terms, and you are responsible for what you download.
 
-## Claude Code
+## Coding agents
 
-1. Open Settings → Agents and click Install. This adds hooks to `~/.claude/settings.json` and saves a backup beside it.
-2. Start a new Claude Code session, in a terminal or in the Claude desktop app.
+1. Open Settings → Agents and click Install next to each agent you use. This adds hooks to that agent's settings file and saves a backup beside it. OpenCode gets a small plugin instead.
+2. Start a new session of that agent.
 
-When Claude Code asks for permission, a card appears on the display you are working on. Answer it with **Allow once** (⌃⌥Y) or **Deny** (⌃⌥D), or answer Claude Code's own prompt as usual. The Agents tab lists live sessions; click one to jump to it.
+| Agent | Status | Approval card | Installed in |
+| --- | --- | --- | --- |
+| Claude Code | yes | yes | `~/.claude/settings.json` |
+| Codex, command line and ChatGPT app | yes | yes, for 60 seconds | `~/.codex/hooks.json` |
+| Antigravity, app, IDE and `agy` | yes | no | `~/.gemini/config/hooks.json` |
+| Gemini CLI | yes | no, but it shows when one is needed | `~/.gemini/settings.json` |
+| OpenCode | yes | yes | `~/.config/opencode/plugins/mynotch.js` |
 
-The Agents tab shows how much of your plan limits is used. mynotch asks the Claude Code command line tool (`claude -p /usage`) while the tab is open, at most every 5 minutes unless you refresh. It costs no tokens, runs no hooks and never reads your sign-in token.
+- Codex skips new hooks until you trust them: run `/hooks`, or open Settings > Hooks in the ChatGPT app. It shows its own prompt only after the card is answered or its 60 seconds are over.
+- Antigravity and Gemini CLI do not let a hook answer a permission prompt.
+- Antigravity, Codex and OpenCode sessions leave the list after 30 idle minutes, and come back with the next prompt.
+
+When an agent asks for permission, a card appears on the display you are working on. Answer it with **Allow once** (⌃⌥Y) or **Deny** (⌃⌥D), or answer the agent's own prompt as usual. The Agents tab lists live sessions; click one to jump to it.
+
+The Agents tab shows how much of your Claude Code, Codex or Antigravity plan limits is used. Click an icon to switch between the ones you have. While the tab is open, mynotch asks the selected agent's own command line tool, at most every 5 minutes unless you refresh: `claude -p /usage`, `codex app-server` or `agy usage`. The Codex tool inside the ChatGPT app works too. It costs no tokens and mynotch never reads your sign-in token.
 
 Other agents can connect through the [local protocol](docs/agent-protocol.md).

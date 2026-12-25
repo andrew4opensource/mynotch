@@ -118,27 +118,38 @@ struct SettingsView: View {
     @ViewBuilder private var agents: some View {
         @Bindable var settings = settings
         Section {
-            LabeledContent("Hooks in ~/.claude/settings.json") {
-                Button(settings.hooksInstalled ? "Remove" : "Install") {
-                    settings.setHooksInstalled(!settings.hooksInstalled)
-                }
-            }
             Text("Installing keeps your other hooks and saves a backup next to the file. Restart running sessions to pick up the change.")
                 .foregroundStyle(.secondary)
-            if let error = settings.hooksError ?? settings.agentServerError {
+            if let error = settings.agentServerError {
                 Text(error).foregroundStyle(.red)
             }
         }
-        header: {
-            HStack(spacing: 6) {
-                AgentIcon(agent: ClaudeCodeAdapter.agent, size: 18)
-                Text("Claude Code")
+        .onAppear { settings.refreshHookStatus() }
+        ForEach(AgentIntegration.allCases) { integration in
+            let isConnected = settings.connectedAgents.contains(integration)
+            Section {
+                LabeledContent("~/\(integration.configPath)") {
+                    Button(isConnected ? "Remove" : "Install") {
+                        settings.setConnected(!isConnected, integration)
+                    }
+                    .accessibilityLabel("\(isConnected ? "Remove" : "Install") \(integration.name)")
+                }
+                if let note = integration.setupNote {
+                    Text(note).foregroundStyle(.secondary)
+                }
+                if let error = settings.hookErrors[integration] {
+                    Text(error).foregroundStyle(.red)
+                }
+            } header: {
+                HStack(spacing: 6) {
+                    AgentIcon(agent: integration.name, size: 18)
+                    Text(integration.name)
+                }
             }
         }
-        .onAppear { settings.refreshHookStatus() }
         Section("Approvals") {
             Toggle("Show approval cards", isOn: $settings.approvalCardsEnabled)
-            Text("mynotch never approves anything on its own. An unanswered request stays in Claude Code's own prompt.")
+            Text("mynotch never approves anything on its own. An unanswered request is left to the agent's own prompt.")
                 .foregroundStyle(.secondary)
         }
     }

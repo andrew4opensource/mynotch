@@ -5,13 +5,14 @@ enum AgentMessage: Equatable {
     case approval(ApprovalRequest)
 }
 
+// Codex copied this hook format, so both agents are read here.
 enum ClaudeCodeAdapter {
-    static let agent = "Claude Code"
+    static let agent = AgentIntegration.claudeCode.name
 
     // Allow and Deny cannot express an answer to these, so Claude Code's own UI has to handle them.
     static let interactiveTools: Set<String> = ["AskUserQuestion", "ExitPlanMode"]
 
-    static func parse(_ body: Data, host: AgentHost) -> AgentMessage? {
+    static func parse(_ body: Data, host: AgentHost, agent: String = agent) -> AgentMessage? {
         guard
             let hook = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
             let name = hook["hook_event_name"] as? String,
@@ -63,7 +64,7 @@ enum ClaudeCodeAdapter {
             default:
                 return nil
             }
-        case "Stop", "StopFailure":
+        case "Stop", "StopFailure", "Interrupt":
             return event(.turnEnded)
         case "SessionEnd":
             return event(.ended)
@@ -84,21 +85,19 @@ enum ClaudeCodeAdapter {
         return (try? JSONSerialization.data(withJSONObject: output)) ?? Data()
     }
 
+    private static let rules: [String: ToolSummary.Rule] = [
+        "Bash": ("command", .plain),
+        "Read": ("file_path", .file("Reading")),
+        "Edit": ("file_path", .file("Editing")),
+        "NotebookEdit": ("file_path", .file("Editing")),
+        "Write": ("file_path", .file("Writing")),
+        "Grep": ("pattern", .labelled("Searching")),
+        "Glob": ("pattern", .labelled("Searching")),
+        "WebFetch": ("url", .labelled("Fetching")),
+    ]
+
     static func summary(tool: String, input: [String: Any]) -> String {
-        func file(_ verb: String) -> String? {
-            (input["file_path"] as? String).map { "\(verb) \(URL(filePath: $0).lastPathComponent)" }
-        }
-        let text: String? = switch tool {
-        case "Bash": input["command"] as? String
-        case "Read": file("Reading")
-        case "Edit", "NotebookEdit": file("Editing")
-        case "Write": file("Writing")
-        case "Grep", "Glob": (input["pattern"] as? String).map { "Searching \($0)" }
-        case "WebFetch": (input["url"] as? String).map { "Fetching \($0)" }
-        default: nil
-        }
-        let line = (text ?? tool).split(whereSeparator: \.isNewline).first.map(String.init) ?? tool
-        return DisplayText.revealingHiddenCharacters(String(line.prefix(120)))
+        tool == "apply_patch" ? "Editing files" : ToolSummary.text(tool: tool, input: input, rules: rules)
     }
 
     // Everything the agent is asking to do stays visible; nothing is silently left out of the card.

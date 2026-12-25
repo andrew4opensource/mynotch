@@ -39,7 +39,8 @@ Agreed 2026-12-07.
 - The card shows the command, in full or expandable, with **Allow once** and **Deny** only. It can be answered by click or global shortcut.
 - mynotch never auto-approves and never writes permission rules.
 - If the user does not answer, or mynotch is not running, Claude Code asks in the terminal as usual.
-- v1 supports Claude Code only, through its hooks. A documented local protocol lets other agents be added later.
+- Codex, Antigravity, Gemini CLI and OpenCode are also supported. Codex and OpenCode have approval cards. Antigravity and Gemini CLI show status only, because their hooks cannot answer a permission prompt.
+- A documented local protocol lets other agents be added.
 
 ## Tabs
 
@@ -92,8 +93,8 @@ Added after v1 planning. Part of the Converter, not a separate tab.
 
 ### Agents
 
-- Shows Claude plan usage and reset times, read from the Claude Code CLI only while the tab is visible.
-- Lists live Claude Code sessions with project, state and current action.
+- Shows plan usage and reset times for Claude Code, Codex or Antigravity, one at a time, read from that agent's CLI only while the tab is visible.
+- Lists live agent sessions with project, state and current action.
 - Clicking a session jumps to its terminal or app. How precisely it can target a tab may vary by terminal.
 
 ### Clipboard

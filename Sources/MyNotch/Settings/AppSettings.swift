@@ -302,9 +302,8 @@ final class AppSettings {
     }
 
     var agentServerError: String?
-    private(set) var hooksInstalled = false
-    private(set) var hooksError: String?
-    @ObservationIgnored private let hookInstaller = HookInstaller()
+    private(set) var connectedAgents: Set<AgentIntegration> = []
+    private(set) var hookErrors: [AgentIntegration: String] = [:]
 
     private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
     private(set) var launchAtLoginError: String?
@@ -372,19 +371,20 @@ final class AppSettings {
     }
 
     func refreshHookStatus() {
-        hooksInstalled = hookInstaller.isInstalled
+        connectedAgents = Set(AgentIntegration.allCases.filter { HookInstaller($0).isInstalled })
     }
 
-    func setHooksInstalled(_ install: Bool) {
+    func setConnected(_ connect: Bool, _ integration: AgentIntegration) {
+        let installer = HookInstaller(integration)
         do {
-            if install {
-                try hookInstaller.install()
+            if connect {
+                try installer.install()
             } else {
-                try hookInstaller.uninstall()
+                try installer.uninstall()
             }
-            hooksError = nil
+            hookErrors[integration] = nil
         } catch {
-            hooksError = error.localizedDescription
+            hookErrors[integration] = error.localizedDescription
         }
         refreshHookStatus()
     }

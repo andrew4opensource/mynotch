@@ -21,12 +21,17 @@ final class AgentService {
         pruneTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(5))
-                self?.store.removeSessions { session in
-                    guard let pid = session.host.pid, pid > 1 else { return false }
-                    return kill(pid, 0) != 0 && errno == ESRCH
-                }
+                self?.store.removeSessions { Self.isOver($0) }
             }
         }
+    }
+
+    static let forgetIdleAfter: TimeInterval = 30 * 60
+
+    static func isOver(_ session: AgentSession, now: Date = .now) -> Bool {
+        if let pid = session.host.pid, pid > 1, kill(pid, 0) != 0, errno == ESRCH { return true }
+        guard let integration = AgentIntegration(agent: session.key.agent), !integration.reportsEveryEnd else { return false }
+        return session.state == .idle && now.timeIntervalSince(session.updatedAt) > forgetIdleAfter
     }
 
     func stop() {
@@ -38,8 +43,9 @@ final class AgentService {
     private func handle(_ request: HTTPRequest, _ connection: AgentConnection) {
         guard request.method == "POST" else { return connection.respond(status: 405) }
         switch request.path {
-        case "/v1/claude-code":
-            switch ClaudeCodeAdapter.parse(request.body, host: request.host) {
+        case "/v1/claude-code", "/v1/codex":
+            let integration: AgentIntegration = request.path == "/v1/codex" ? .codex : .claudeCode
+            switch ClaudeCodeAdapter.parse(request.body, host: request.host, agent: integration.name) {
             case let .event(event):
                 store.apply(event)
                 connection.respond()
@@ -48,6 +54,12 @@ final class AgentService {
             case nil:
                 connection.respond()
             }
+        case "/v1/antigravity":
+            if let event = AntigravityAdapter.parse(request.body, host: request.host) { store.apply(event) }
+            connection.respond()
+        case "/v1/gemini-cli":
+            if let event = GeminiAdapter.parse(request.body, host: request.host) { store.apply(event) }
+            connection.respond()
         case "/v1/events":
             guard let event = GenericAgentAdapter.parseEvent(request.body, host: request.host) else {
                 return connection.respond(status: 400)
@@ -70,13 +82,21 @@ final class AgentService {
         encode: @escaping (ApprovalDecision?) -> Data
     ) {
         guard approvalsEnabled() else {
-            store.apply(AgentEvent(
-                key: approval.key, cwd: approval.cwd, host: approval.host,
-                kind: .waiting(action: approval.summary)
-            ))
+            leaveToAgent(approval)
             return connection.respond()
         }
         store.request(approval) { decision in connection.respond(encode(decision)) }
-        connection.whenPeerCloses { [weak store] in store?.abandon(approval.id) }
+        connection.whenPeerCloses { [weak self] in
+            self?.store.abandon(approval.id)
+            // Codex shows its own prompt only after the hook gives up, so the user is still needed.
+            if approval.key.agent == AgentIntegration.codex.name { self?.leaveToAgent(approval) }
+        }
+    }
+
+    private func leaveToAgent(_ approval: ApprovalRequest) {
+        store.apply(AgentEvent(
+            key: approval.key, cwd: approval.cwd, host: approval.host,
+            kind: .waiting(action: approval.summary)
+        ))
     }
 }

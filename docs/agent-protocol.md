@@ -79,3 +79,21 @@ How approvals behave, checked with Claude Code 2.1.330:
 - The card waits at most 10 minutes.
 - `AskUserQuestion` and `ExitPlanMode` never get a card, because Allow and Deny cannot answer them.
 - mynotch returns only `allow` or `deny`. It never sends `updatedInput` or `updatedPermissions`.
+
+## `POST /v1/codex`: Codex hooks
+
+Same body and reply as Claude Code, whose hook format Codex shares. Installed into `~/.codex/hooks.json`: `SessionStart`, `SessionEnd`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`, `Interrupt` and `PermissionRequest`.
+
+Codex runs the `PermissionRequest` hook before it shows its own prompt. The hook therefore gives up after 60 seconds, and the session is then listed as waiting for you.
+
+## `POST /v1/antigravity`: Antigravity hooks
+
+Installed under the `mynotch` name in `~/.gemini/config/hooks.json`: `SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse` and `Stop`. The reply is always empty. The installed command prints `{}`, except for `PreToolUse`, where it prints nothing so that it never takes part in a permission decision. Subagents are listed under their root conversation.
+
+## `POST /v1/gemini-cli`: Gemini CLI hooks
+
+Installed into `~/.gemini/settings.json`: `SessionStart`, `SessionEnd`, `BeforeAgent`, `AfterAgent`, `BeforeTool`, `AfterTool` and `Notification`. The reply is always empty and the installed command prints `{}`.
+
+## OpenCode
+
+The plugin in `~/.config/opencode/plugins/mynotch.js` uses `/v1/events` and `/v1/approvals`. The card and OpenCode's own prompt are shown together, and the first answer wins.

@@ -4,7 +4,6 @@ import SwiftUI
 // Brand icons are read from the installed app at run time, so no brand artwork ships in this repository.
 @MainActor
 enum InstalledAppIcon {
-    static let claude = "com.anthropic.claudefordesktop"
     static let calendar = "com.apple.iCal"
 
     private static var cache: [String: NSImage] = [:]
@@ -18,7 +17,7 @@ enum InstalledAppIcon {
     }
 
     static func bundleID(forAgent agent: String) -> String? {
-        agent == ClaudeCodeAdapter.agent ? claude : nil
+        AgentIntegration(agent: agent)?.appBundleIDs.first { image(bundleID: $0) != nil }
     }
 }
 

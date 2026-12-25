@@ -1,13 +1,15 @@
 import Foundation
 
 struct HookInstaller {
-    static let statusEvents = [
-        "SessionStart", "SessionEnd", "UserPromptSubmit", "PreToolUse", "PostToolUse",
-        "PostToolUseFailure", "Notification", "Stop", "StopFailure",
-    ]
-    static let approvalEvent = "PermissionRequest"
-    static let approvalTimeout = 600
+    static let codexApprovalWait = 60
     private static let marker = "mynotch/agent.sock"
+    private static let antigravityEntry = "mynotch"
+
+    private struct Hook {
+        var event: String
+        var maxTime = 2
+        var timeout = 5
+    }
 
     enum Failure: LocalizedError {
         case unreadable
@@ -17,45 +19,124 @@ struct HookInstaller {
         }
     }
 
-    var settingsURL = URL.homeDirectory.appending(path: ".claude/settings.json")
+    var integration = AgentIntegration.claudeCode
+    var settingsURL: URL
 
-    // `|| true` and the empty output keep Claude Code's normal behavior whenever mynotch is not running.
-    static func command(maxTime: Int) -> String {
-        "curl -sf --max-time \(maxTime) --unix-socket \"$HOME/Library/Application Support/\(marker)\" "
+    init(_ integration: AgentIntegration = .claudeCode, settingsURL: URL? = nil) {
+        self.integration = integration
+        self.settingsURL = settingsURL ?? integration.configURL
+    }
+
+    private var hooks: [Hook] {
+        switch integration {
+        case .claudeCode:
+            [
+                "SessionStart", "SessionEnd", "UserPromptSubmit", "PreToolUse", "PostToolUse",
+                "PostToolUseFailure", "Notification", "Stop", "StopFailure",
+            ].map { Hook(event: $0) } + [Hook(event: "PermissionRequest", maxTime: 600, timeout: 600)]
+        case .codex:
+            // Codex caps these two at 3 seconds. It also holds back its own prompt while the approval hook runs.
+            ["SessionEnd", "Interrupt"].map { Hook(event: $0, timeout: 3) }
+                + ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop"].map { Hook(event: $0) }
+                + [Hook(event: "PermissionRequest", maxTime: Self.codexApprovalWait, timeout: Self.codexApprovalWait + 5)]
+        case .antigravity:
+            ["SessionStart", "PreInvocation", "PreToolUse", "PostToolUse", "Stop"].map { Hook(event: $0) }
+        case .geminiCLI:
+            ["SessionStart", "SessionEnd", "BeforeAgent", "AfterAgent", "BeforeTool", "AfterTool", "Notification"]
+                .map { Hook(event: $0, timeout: 5000) }
+        case .openCode:
+            []
+        }
+    }
+
+    // `|| true` and the empty output keep the agent's normal behavior whenever mynotch is not running.
+    static func command(_ integration: AgentIntegration = .claudeCode, event: String = "", maxTime: Int) -> String {
+        let route = switch integration {
+        case .claudeCode: "claude-code"
+        case .codex: "codex"
+        case .antigravity: "antigravity"
+        case .geminiCLI: "gemini-cli"
+        case .openCode: "events"
+        }
+        // These two expect JSON back. Before an Antigravity tool runs, silence is the only reply that decides nothing.
+        let needsJSON = integration == .geminiCLI || integration == .antigravity && event != "PreToolUse"
+        return "curl -sf --max-time \(maxTime) --unix-socket \"$HOME/Library/Application Support/\(marker)\" "
             + "-H 'Expect:' -H \"X-Bundle-Id: $__CFBundleIdentifier\" -H \"X-Term-Program: $TERM_PROGRAM\" "
             + "-H \"X-Agent-Pid: $PPID\" -H \"X-Tty: $(ps -o tty= -p $PPID | tr -d ' ')\" "
-            + "--data-binary @- http://mynotch/v1/claude-code 2>/dev/null || true"
+            + "--data-binary @- http://mynotch/v1/\(route) 2>/dev/null || true"
+            + (needsJSON ? "; echo '{}'" : "")
     }
 
     var isInstalled: Bool {
-        guard let hooks = (try? read())?["hooks"] as? [String: Any] else { return false }
-        return (Self.statusEvents + [Self.approvalEvent]).allSatisfy { event in
-            (hooks[event] as? [[String: Any]])?.contains(where: Self.isOurs) == true
+        if integration == .openCode {
+            guard let installed = try? Data(contentsOf: resolvedURL) else { return false }
+            return installed == (try? Self.openCodePlugin())
+        }
+        guard let settings = try? read() else { return false }
+        if integration == .antigravity {
+            guard let entry = settings[Self.antigravityEntry] as? NSDictionary else { return false }
+            return entry == antigravityHooks as NSDictionary
+        }
+        guard let installed = settings["hooks"] as? [String: Any] else { return false }
+        return hooks.allSatisfy { hook in
+            (installed[hook.event] as? [[String: Any]])?.contains(where: Self.isOurs) == true
         }
     }
 
     func install() throws {
-        var settings = try read()
-        var hooks = Self.removingOurs(from: settings["hooks"] as? [String: Any] ?? [:])
-        for event in Self.statusEvents + [Self.approvalEvent] {
-            let isApproval = event == Self.approvalEvent
-            let hook: [String: Any] = [
-                "type": "command",
-                "command": Self.command(maxTime: isApproval ? Self.approvalTimeout : 2),
-                "timeout": isApproval ? Self.approvalTimeout : 5,
-            ]
-            hooks[event] = (hooks[event] as? [Any] ?? []) + [["hooks": [hook]]]
+        if integration == .openCode {
+            let directory = resolvedURL.deletingLastPathComponent()
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            return try Self.openCodePlugin().write(to: resolvedURL, options: .atomic)
         }
-        settings["hooks"] = hooks
+        var settings = try read()
+        if integration == .antigravity {
+            settings[Self.antigravityEntry] = antigravityHooks
+        } else {
+            var installed = Self.removingOurs(from: settings["hooks"] as? [String: Any] ?? [:])
+            for hook in hooks {
+                installed[hook.event] = (installed[hook.event] as? [Any] ?? []) + [["hooks": [handler(hook)]]]
+            }
+            settings["hooks"] = installed
+        }
         try write(settings)
     }
 
     func uninstall() throws {
+        if integration == .openCode {
+            return try FileManager.default.removeItem(at: settingsURL)
+        }
         var settings = try read()
-        guard let hooks = settings["hooks"] as? [String: Any] else { return }
-        let remaining = Self.removingOurs(from: hooks)
-        settings["hooks"] = remaining.isEmpty ? nil : remaining
+        if integration == .antigravity {
+            settings[Self.antigravityEntry] = nil
+        } else {
+            guard let installed = settings["hooks"] as? [String: Any] else { return }
+            let remaining = Self.removingOurs(from: installed)
+            settings["hooks"] = remaining.isEmpty ? nil : remaining
+        }
         try write(settings)
+    }
+
+    private func handler(_ hook: Hook) -> [String: Any] {
+        [
+            "type": "command",
+            "command": Self.command(integration, event: hook.event, maxTime: hook.maxTime),
+            "timeout": hook.timeout,
+        ]
+    }
+
+    private var antigravityHooks: [String: Any] {
+        Dictionary(uniqueKeysWithValues: hooks.map { hook in
+            let isToolEvent = hook.event.hasSuffix("ToolUse")
+            return (hook.event, isToolEvent ? [["matcher": "*", "hooks": [handler(hook)]]] : [handler(hook)])
+        })
+    }
+
+    private static func openCodePlugin() throws -> Data {
+        guard let url = Bundle.main.url(forResource: "opencode-plugin", withExtension: "js") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return try Data(contentsOf: url)
     }
 
     private static func isOurs(_ group: [String: Any]) -> Bool {
