@@ -77,9 +77,9 @@ struct NotchRootView: View {
             ClosedMeetingView(event: meeting, notchWidth: notchWidth, barHeight: model.geometry.closedFrame.height)
         } else {
             ClosedAgentStatusView(
-                agent: model.agents.orderedSessions.first?.key.agent ?? "",
+                agent: model.agents.activeSessions.first?.key.agent ?? "",
                 state: model.agents.busiestState,
-                sessionCount: model.agents.sessions.count,
+                sessionCount: model.agents.activeSessions.count,
                 notchWidth: notchWidth
             )
         }

@@ -2,15 +2,55 @@ import AppKit
 
 @MainActor
 enum SessionJumper {
-    static func jump(to session: AgentSession) {
-        guard let app = application(for: session.host) else { return }
-        if let script = script(bundleID: app.bundleIdentifier, tty: session.host.tty) {
-            var error: NSDictionary?
-            NSAppleScript(source: script)?.executeAndReturnError(&error)
+    enum Destination: Equatable {
+        case agentApp(String)
+        case host
+        case terminal
+    }
+
+    // A session is shown where it runs. Its own app stands in only when the place it ran in is gone.
+    nonisolated static func destination(agent: String, hostBundleID: String?, installedApp: String?) -> Destination {
+        if let hostBundleID {
+            let isOwnApp = AgentIntegration(agent: agent)?.appBundleIDs.contains(hostBundleID) == true
+            return isOwnApp ? .agentApp(hostBundleID) : .host
         }
-        // Reopening through the workspace also brings the app forward from another Space.
-        if let url = app.bundleURL {
-            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+        return installedApp.map(Destination.agentApp) ?? .terminal
+    }
+
+    static func jump(to session: AgentSession) {
+        let workspace = NSWorkspace.shared
+        let host = application(for: session.host)
+        let installed = AgentIntegration(agent: session.key.agent)?.appBundleIDs
+            .first { workspace.urlForApplication(withBundleIdentifier: $0) != nil }
+
+        switch destination(agent: session.key.agent, hostBundleID: host?.bundleIdentifier, installedApp: installed) {
+        case let .agentApp(bundleID):
+            guard let app = workspace.urlForApplication(withBundleIdentifier: bundleID) else { return }
+            let runsInApp = host != nil
+            Task {
+                let link = await Task.detached { SessionLink.url(for: session, runsInApp: runsInApp) }.value
+                if let link {
+                    _ = try? await workspace.open([link], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration())
+                } else {
+                    _ = try? await workspace.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+                }
+            }
+        case .host:
+            guard let host else { return }
+            if let script = script(bundleID: host.bundleIdentifier, tty: session.host.tty) {
+                var error: NSDictionary?
+                NSAppleScript(source: script)?.executeAndReturnError(&error)
+            }
+            guard let url = host.bundleURL else { return }
+            // Reopening through the workspace also brings the app forward from another Space.
+            workspace.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+            if host.bundleIdentifier == OrcaWorkspace.bundleID {
+                Task.detached { OrcaWorkspace.show(session, app: url) }
+            }
+        case .terminal:
+            guard let terminal = workspace.urlForApplication(withBundleIdentifier: "com.apple.Terminal") else { return }
+            let folder = session.cwd.isEmpty ? URL.homeDirectory : URL(filePath: session.cwd)
+            workspace.open([folder], withApplicationAt: terminal, configuration: NSWorkspace.OpenConfiguration())
         }
     }
 

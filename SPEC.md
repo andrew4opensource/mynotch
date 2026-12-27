@@ -94,7 +94,7 @@ Added after v1 planning. Part of the Converter, not a separate tab.
 ### Agents
 
 - Shows plan usage and reset times for Claude Code, Codex or Antigravity, one at a time, read from that agent's CLI only while the tab is visible.
-- Lists live agent sessions with project, state and current action.
+- Lists agent sessions that are working or need the user, with project, state and current action. Idle sessions are hidden.
 - Clicking a session jumps to its terminal or app. How precisely it can target a tab may vary by terminal.
 
 ### Clipboard

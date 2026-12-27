@@ -126,3 +126,59 @@ struct AgentIntegrationTests {
         #expect(!isOver(.claudeCode, .idle, minutes: 31))
     }
 }
+
+@MainActor
+struct SessionJumpTests {
+    private let id = "a7d30c37-b3b4-4df5-b9d4-2a2a7ea9c252"
+
+    private func session(_ agent: AgentIntegration, id: String? = nil, state: AgentState = .working) -> AgentSession {
+        AgentSession(key: AgentSessionKey(agent: agent.name, id: id ?? self.id), cwd: "/work/app", state: state, updatedAt: .now)
+    }
+
+    @Test func sessionsOpenWhereTheyRunAndFallBackToTheAppThenTerminal() {
+        func destination(_ host: String?, installed: String?) -> SessionJumper.Destination {
+            SessionJumper.destination(agent: "Codex", hostBundleID: host, installedApp: installed)
+        }
+        #expect(destination("com.openai.codex", installed: "com.openai.codex") == .agentApp("com.openai.codex"))
+        #expect(destination("com.apple.Terminal", installed: "com.openai.codex") == .host)
+        #expect(destination(nil, installed: "com.openai.codex") == .agentApp("com.openai.codex"))
+        #expect(destination(nil, installed: nil) == .terminal)
+    }
+
+    @Test func linksPointAtTheConversation() throws {
+        let folder = URL(filePath: "/private/tmp/mn-\(UUID().uuidString.prefix(8))")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        func link(_ session: AgentSession, runsInApp: Bool = false) -> String? {
+            SessionLink.url(for: session, runsInApp: runsInApp, claudeSessions: folder)?.absoluteString
+        }
+        #expect(link(session(.codex)) == "codex://threads/\(id)")
+        #expect(link(session(.claudeCode)) == "claude://resume?session=\(id)")
+        #expect(link(session(.claudeCode), runsInApp: true) == nil)
+        #expect(link(session(.antigravity)) == nil)
+        #expect(link(session(.codex, id: "x?y=1")) == nil)
+
+        let account = folder.appending(path: "account/org")
+        try FileManager.default.createDirectory(at: account, withIntermediateDirectories: true)
+        try Data(#"{"sessionId":"local_abc-1","cliSessionId":"\#(id)"}"#.utf8).write(to: account.appending(path: "local_abc-1.json"))
+        #expect(link(session(.claudeCode)) == "claude://claude.ai/epitaxy/local_abc-1")
+    }
+
+    @Test func orcaWorkspaceIsReadFromTheAgentAndItsReply() {
+        let environment = "claude --x HOME=/a ORCA_AGENT_SESSION_ID=fe88-1 ORCA_TERMINAL_HANDLE=$(bad) B=2"
+        #expect(OrcaWorkspace.value(of: "ORCA_AGENT_SESSION_ID", in: environment) == "fe88-1")
+        #expect(OrcaWorkspace.value(of: "ORCA_TERMINAL_HANDLE", in: environment) == nil)
+        #expect(OrcaWorkspace.value(of: "ORCA_PANE_KEY", in: environment) == nil)
+        let reply = Data(#"{"ok":true,"result":{"places":[{"worktreeId":"r::/work/app::workspace:1","state":"working"}]}}"#.utf8)
+        #expect(OrcaWorkspace.places(reply).map(\.worktreeId) == ["r::/work/app::workspace:1"])
+    }
+
+    @Test func idleSessionsAreHidden() {
+        let store = AgentStore()
+        for (id, kind) in [("a", AgentEvent.Kind.working(action: "ls")), ("b", .started), ("c", .waiting(action: "?"))] {
+            store.apply(AgentEvent(key: AgentSessionKey(agent: "Codex", id: id), cwd: "", host: AgentHost(), kind: kind))
+        }
+        #expect(store.activeSessions.map(\.key.id) == ["c", "a"])
+        store.apply(AgentEvent(key: AgentSessionKey(agent: "Codex", id: "a"), cwd: "", host: AgentHost(), kind: .turnEnded))
+        #expect(store.activeSessions.map(\.key.id) == ["c"])
+    }
+}

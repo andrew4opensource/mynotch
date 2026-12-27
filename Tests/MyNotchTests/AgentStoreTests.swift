@@ -74,7 +74,7 @@ struct AgentStoreTests {
         store.apply(event(.working(action: "x"), id: "busy"))
         store.apply(event(.waiting(action: "y"), id: "blocked"))
 
-        #expect(store.orderedSessions.map(\.project) == ["blocked", "busy", "idle"])
+        #expect(store.activeSessions.map(\.project) == ["blocked", "busy"])
         #expect(store.busiestState == .waiting)
     }
 

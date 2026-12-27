@@ -44,16 +44,18 @@ struct AgentsTabView: View {
     }
 
     @ViewBuilder private var sessions: some View {
-        if store.sessions.isEmpty {
+        if store.activeSessions.isEmpty {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
                     ForEach(AgentIntegration.allCases) { integration in
                         AgentIcon(agent: integration.name, size: 26)
                     }
                 }
-                Text("No active agent sessions")
-                Text("Connect your agents in Settings \(Image(systemName: "arrow.right")) Agents")
-                    .font(.system(size: 11))
+                Text("No agents working")
+                if store.sessions.isEmpty {
+                    Text("Connect your agents in Settings \(Image(systemName: "arrow.right")) Agents")
+                        .font(.system(size: 11))
+                }
             }
             .font(.system(size: 12))
             .foregroundStyle(Color(white: 0.56))
@@ -61,7 +63,7 @@ struct AgentsTabView: View {
         } else {
             ScrollView {
                 LazyVStack(spacing: 4) {
-                    ForEach(store.orderedSessions) { session in
+                    ForEach(store.activeSessions) { session in
                         row(session)
                     }
                 }

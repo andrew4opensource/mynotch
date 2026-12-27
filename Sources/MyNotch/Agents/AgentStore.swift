@@ -19,8 +19,8 @@ final class AgentStore {
 
     var currentApproval: ApprovalRequest? { approvals.first }
 
-    var orderedSessions: [AgentSession] {
-        sessions.sorted { ($0.state, $0.updatedAt) > ($1.state, $1.updatedAt) }
+    var activeSessions: [AgentSession] {
+        sessions.filter { $0.state != .idle }.sorted { ($0.state, $0.updatedAt) > ($1.state, $1.updatedAt) }
     }
 
     var busiestState: AgentState {

@@ -127,9 +127,15 @@ Paste or type a link in the Convert area, drop one on the Convert column, or cli
 
 - Codex skips new hooks until you trust them: run `/hooks`, or open Settings > Hooks in the ChatGPT app. It shows its own prompt only after the card is answered or its 60 seconds are over.
 - Antigravity and Gemini CLI do not let a hook answer a permission prompt.
-- Antigravity, Codex and OpenCode sessions leave the list after 30 idle minutes, and come back with the next prompt.
 
-When an agent asks for permission, a card appears on the display you are working on. Answer it with **Allow once** (⌃⌥Y) or **Deny** (⌃⌥D), or answer the agent's own prompt as usual. The Agents tab lists live sessions; click one to jump to it.
+When an agent asks for permission, a card appears on the display you are working on. Answer it with **Allow once** (⌃⌥Y) or **Deny** (⌃⌥D), or answer the agent's own prompt as usual. The Agents tab lists the sessions that are working or need you; idle ones are hidden. Click one to jump to where it runs:
+
+- **Claude or ChatGPT app:** opens that conversation.
+- **Antigravity app:** brings the app forward. It has no known link to a single conversation.
+- **Terminal and iTerm2:** selects the tab. Other terminals and editors come forward.
+- **Orca:** opens the workspace of the session.
+
+If that place is gone, the agent's own app opens instead, or Terminal in the project folder.
 
 The Agents tab shows how much of your Claude Code, Codex or Antigravity plan limits is used. Click an icon to switch between the ones you have. While the tab is open, mynotch asks the selected agent's own command line tool, at most every 5 minutes unless you refresh: `claude -p /usage`, `codex app-server` or `agy usage`. The Codex tool inside the ChatGPT app works too. It costs no tokens and mynotch never reads your sign-in token.
 
