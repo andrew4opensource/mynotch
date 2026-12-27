@@ -63,12 +63,12 @@ export function Features() {
 
       <Reveal stagger=".bento-tile" className="mx-auto mt-16 grid max-w-[1080px] grid-cols-1 gap-4 md:grid-cols-6">
         <Tile className="md:col-span-4 md:row-span-2">
-          <Eyebrow color="#ff9f0a">Claude Code</Eyebrow>
+          <Eyebrow color="#ff9f0a">Coding agents</Eyebrow>
           <h3 className="mt-2 max-w-[460px] text-[28px] leading-tight font-semibold tracking-display sm:text-[36px]">
             Approve the agent without leaving your window.
           </h3>
           <p className="mt-3 max-w-[480px] text-[17px] leading-snug text-white/60">
-            When Claude Code asks for permission, a card drops from the notch on the display you are using. Allow once or deny, by click or
+            When Claude Code, Codex or OpenCode asks for permission, a card drops from the notch on the display you are using. Allow once or deny, by click or
             shortcut. mynotch never approves anything on its own.
           </p>
           <div className="mt-8 rounded-[22px] bg-black p-4 ring-1 ring-white/[0.08] sm:p-5">
@@ -87,7 +87,7 @@ export function Features() {
               </span>
             </div>
           </div>
-          <p className="mt-5 text-[14px] text-white/45">Plus live sessions, a jump to any of them, and your plan usage. Other agents can connect through a local protocol.</p>
+          <p className="mt-5 text-[14px] text-white/45">Plus live sessions, including Antigravity and Gemini CLI, a jump to any of them, and your Claude Code, Codex or Antigravity plan usage.</p>
         </Tile>
 
         <Tile className="flex flex-col md:col-span-2 md:row-span-2">

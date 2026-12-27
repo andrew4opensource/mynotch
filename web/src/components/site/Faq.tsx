@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 const FAQ = [
   {
     q: "Which Macs does it run on?",
-    a: "Any Mac with macOS 26 or later. On a Mac with a notch it lives in the notch; on displays without one it appears as a small floating pill at the top of the screen.",
+    a: "Any Mac with macOS 15 or later. On a Mac with a notch it lives in the notch; on displays without one it appears as a small floating pill at the top of the screen.",
   },
   {
     q: "When can I download it?",
@@ -19,11 +19,11 @@ const FAQ = [
   },
   {
     q: "Why isn't it on the Mac App Store?",
-    a: "Some features need access that sandboxed App Store apps don't get, like installing Claude Code hooks in your home folder and reading what other apps are playing. Shipping outside the store keeps those features possible.",
+    a: "Some features need access that sandboxed App Store apps don't get, like installing coding agent hooks in your home folder and reading what other apps are playing. Shipping outside the store keeps those features possible.",
   },
   {
-    q: "How does the Claude Code integration work?",
-    a: "Click Install in Settings → Agents. That adds hooks to ~/.claude/settings.json and saves a backup beside it. When Claude Code asks for permission, the card appears; answer it there or in Claude Code as usual. Other agents can connect through a local protocol.",
+    q: "Which coding agents work with it?",
+    a: "Claude Code, Codex, Antigravity, Gemini CLI and OpenCode. Click Install next to each one in Settings → Agents. That adds hooks to the agent's settings file and saves a backup beside it; OpenCode gets a small plugin instead. Claude Code, Codex and OpenCode can be approved from the notch. Antigravity and Gemini CLI show their status only, because their hooks can't answer a permission request. Other agents can connect through a local protocol.",
   },
   {
     q: "Do I need anything else installed?",

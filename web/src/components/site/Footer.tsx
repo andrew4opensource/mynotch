@@ -10,7 +10,7 @@ export function Footer() {
           <span className="text-white/70">mynotch</span>
           <span>· {site.license} License</span>
         </div>
-        <p>Not affiliated with Apple or Anthropic. Mac and macOS are trademarks of Apple Inc.</p>
+        <p>Not affiliated with Apple, Anthropic, OpenAI, Google or OpenCode. Mac and macOS are trademarks of Apple Inc.</p>
         <a href={site.githubUrl} target="_blank" rel="noreferrer" className="hover:text-white">
           GitHub
         </a>

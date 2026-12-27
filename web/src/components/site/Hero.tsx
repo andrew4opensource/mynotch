@@ -75,7 +75,7 @@ export function Hero() {
           className="mt-6 text-[44px] leading-[1.05] font-semibold tracking-display text-balance sm:text-[72px] md:text-[88px]"
         />
         <p className="hero-fade mt-5 max-w-[560px] text-[19px] leading-snug text-white/60 sm:text-[21px]">
-          Approve Claude Code, see what&apos;s playing with live lyrics, and keep files close. All from the notch on your Mac.
+          Approve Claude Code and Codex, see what&apos;s playing with live lyrics, and keep files close. All from the notch on your Mac.
         </p>
         <div className="hero-fade mt-8 flex items-center gap-4">
           <DownloadButton />

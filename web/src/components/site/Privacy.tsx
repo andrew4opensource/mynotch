@@ -6,8 +6,8 @@ const POINTS = [
   { Icon: ClipboardList, title: "Clipboard stays local", text: "History is kept on this Mac for 7 days or 200 items. Concealed copies from password managers are skipped." },
   { Icon: CalendarCheck, title: "Calendar is read only", text: "Events are read on this Mac to show your day. Nothing is changed or sent anywhere." },
   { Icon: AudioLines, title: "Sound is measured, not saved", text: "The music wave only measures system audio levels. Turn it off any time in Settings." },
-  { Icon: Hand, title: "No auto-approve", text: "Every Claude Code request needs your answer. mynotch never writes permission rules." },
-  { Icon: KeyRound, title: "Your sign-in stays yours", text: "Plan usage comes from Claude Code's own command. mynotch never reads your token." },
+  { Icon: Hand, title: "No auto-approve", text: "mynotch never approves a request on its own. It never writes permission rules either." },
+  { Icon: KeyRound, title: "Your sign-in stays yours", text: "Plan usage comes from each agent's own command. mynotch never reads your token." },
 ];
 
 export function Privacy() {
